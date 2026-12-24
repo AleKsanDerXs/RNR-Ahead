@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "plugin": "dev.rnr.ahead.ShadowPlugin",
+  "minVersion": "0.8",
+  "package": "dev.rnr.ahead.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["EntityBoundsMixin", "SectionMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
