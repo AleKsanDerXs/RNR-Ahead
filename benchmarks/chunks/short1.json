@@ -1,0 +1,15 @@
+{
+  "verified": true,
+  "ids": 27,
+  "saved": true,
+  "route": [
+    "[field] ready=0 chunks=20 be=0 create=0 fans=0"
+  ],
+  "jars": [
+    "9ee79d39c12621c7d49523e94c0de8c6bf90103437a982b92e19333b0ad44dd5",
+    "1d91d95dee0b325c529fc81d56f81d83b53f36070ad8da27b22ef4a7448b44e5"
+  ],
+  "atlas": "45203f610b594e9835f5e667014291e8d160d00da823925d862bb0b257b6ecfd",
+  "sites": 2,
+  "active": true
+}

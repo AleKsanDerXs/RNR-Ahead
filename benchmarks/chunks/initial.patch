@@ -1,0 +1,45 @@
+--- a/src/main/java/dev/rnr/ahead/ChunkAhead.java
++++ b/src/main/java/dev/rnr/ahead/ChunkAhead.java
+@@ -15 +15 @@
+-    private static final int LIMIT=16, TTL=400, PER_TICK=1;
++    private static final int LIMIT=24, TTL=400, PER_TICK=2;
+@@ -24 +23,0 @@
+-    private static final int EXTRA=3;
+@@ -53 +51,0 @@
+-            int count=0;
+@@ -56 +54 @@
+-                if(p.length!=3 || ++count>100000||atlas.size()>=100000)throw new IllegalArgumentException("factory atlas");
++                if(p.length!=3 || atlas.size()>=100000)throw new IllegalArgumentException("factory atlas");
+@@ -58,7 +56 @@
+-                if(weight>0){
+-                    // A factory near a region seam can read a chunk with no block entities.
+-                    int sx=outward(x),sz=outward(z);
+-                    if(sx!=0)hint(x+sx,z,weight);
+-                    if(sz!=0)hint(x,z+sz,weight);
+-                    if(sx!=0&&sz!=0)hint(x+sx,z+sz,weight);
+-                }
++                if(weight>0)atlas.put(ChunkPos.asLong(x,z),Math.min(weight,4096));
+@@ -71,8 +62,0 @@
+-    private static int outward(int coord){
+-        return switch(coord&31){case 0 -> -1;case 31 -> 1;default -> 0;};
+-    }
+-    private void hint(int x,int z,int weight){
+-        long key=ChunkPos.asLong(x,z);
+-        atlas.put(key,Math.max(atlas.get(key),Math.min(weight,4096)));
+-    }
+-
+@@ -150 +134 @@
+-                if(d<=radius+(h.moving?2:EXTRA))near=true;
++                if(d<=radius+2)near=true;
+@@ -166 +150 @@
+-            else if(leases.size()<LIMIT-2 && !t.factories.isEmpty())key=t.factories.removeFirst();
++            else if(!t.factories.isEmpty())key=t.factories.removeFirst();
+@@ -179 +163 @@
+-    // Consider only the three rings beyond the player's view. A hint never spawns more hints.
++    // Consider only the two rings beyond the player's view. A hint never spawns more hints.
+@@ -182 +166 @@
+-        int reach=radius+EXTRA;
++        int reach=radius+2;
+@@ -191 +175 @@
+-        for(int i=0;i<Math.min(8,candidates.size());i++)t.factories.add(candidates.get(i));
++        for(int i=0;i<Math.min(12,candidates.size());i++)t.factories.add(candidates.get(i));

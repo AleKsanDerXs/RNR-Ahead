@@ -1,0 +1,31 @@
+--- a/src/main/java/dev/rnr/ahead/ChunkAhead.java
++++ b/src/main/java/dev/rnr/ahead/ChunkAhead.java
+@@ -23,2 +23 @@
+-    private int rotation, quietTicks;
+-    private long tickStart;
++    private int rotation;
+@@ -43 +41,0 @@
+-        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,engine::pre);
+@@ -49 +46,0 @@
+-        quietTicks=rotation=0;
+@@ -97,4 +93,0 @@
+-    private void pre(ServerTickEvent.Pre event){
+-        tickStart=System.nanoTime();
+-    }
+-
+@@ -122 +114,0 @@
+-        quietTicks=Math.min(40,quietTicks+1);
+@@ -136 +128 @@
+-            if(reset){quietTicks=0;track.previous=Long.MIN_VALUE;track.dx=track.dz=0;continue;}
++            if(reset){track.previous=Long.MIN_VALUE;track.dx=track.dz=0;continue;}
+@@ -149 +140,0 @@
+-        int pending=0;
+@@ -165 +156 @@
+-            }else if(!h.ready)pending++;
++            }
+@@ -167,4 +158 @@
+-        // Synchronous teleports and player joins already saturate generation. Don't compete
+-        // with the actual requests or queue a burst while previous targets are still cold.
+-        if(tracks.isEmpty()||leases.size()>=LIMIT||quietTicks<40||pending>=2||
+-                System.nanoTime()-tickStart>=50_000_000L)return;
++        if(tracks.isEmpty()||leases.size()>=LIMIT)return;

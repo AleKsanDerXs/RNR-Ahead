@@ -33,6 +33,7 @@ public final class Ahead {
     long captureNs, queryNs;
 
     public Ahead() {
+        ChunkAhead.install();
         if (Boolean.getBoolean("rnrahead.shadow")) {
             NeoForge.EVENT_BUS.addListener(this::start);
             NeoForge.EVENT_BUS.addListener(this::stop);
