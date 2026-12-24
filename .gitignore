@@ -1,0 +1,35 @@
+# Java and Gradle
+.gradle/
+build/
+out/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Local Minecraft runs and diagnostics
+run/
+runs/
+runServer/
+world/
+logs/
+crash-reports/
+*.log
+*.jfr
+*.hprof
+*.sparkprofile
+hs_err_pid*
+
+# Local credentials
+.env
+.env.*
+*.pem
+*.key
+*.priv
