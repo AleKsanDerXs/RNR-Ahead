@@ -1,0 +1,24 @@
+{
+  "verified": true,
+  "ids": 294,
+  "saved": true,
+  "notes": [
+    "[field] ready=0 chunks=486 be=21420 create=16233 fans=134",
+    "[field] ready=1 chunks=297 be=13986 create=9918 fans=71",
+    "[field] ready=2 chunks=486 be=21420 create=16233 fans=134",
+    "[field] border deferred=57 checked=47 replayed=47 stale=0 overflow=0 promotions=4 beltWait=16 direct=47 diagonal=10 noOwner=0"
+  ],
+  "jars": [
+    "c91c42048ac13e5fe0b7036d26e6e01649d292998a645be70e761b195ea86f57",
+    "cf066837fdf8d6a17f073c0b7029331e51e117902d7c7593bae5266f808833b6",
+    "44630eec1c54ad75bc02f296978e18b8f634719cb074ec2a2012fe5a35afcec7"
+  ],
+  "regions": [
+    3276,
+    2964,
+    2587,
+    2251,
+    1992,
+    1809
+  ]
+}

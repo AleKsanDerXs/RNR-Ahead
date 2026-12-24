@@ -36,6 +36,8 @@ public final class Ahead {
         if (Boolean.getBoolean("rnrahead.shadow")) {
             NeoForge.EVENT_BUS.addListener(this::start);
             NeoForge.EVENT_BUS.addListener(this::stop);
+            if (Terrain.ENABLED && !LAB) NeoForge.EVENT_BUS.addListener(
+                net.neoforged.bus.api.EventPriority.HIGHEST, this::pre);
             if ((ADAPTIVE || Terrain.ENABLED) && !LAB) NeoForge.EVENT_BUS.addListener(
                 net.neoforged.bus.api.EventPriority.LOWEST, this::post);
         }
@@ -63,6 +65,10 @@ public final class Ahead {
     public static Ahead current() {
         Ahead a = active;
         return a != null && a.server != null && a.server.isSameThread() && !a.failed ? a : null;
+    }
+
+    private void pre(net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event) {
+        if (event.getServer()==server && !failed) terrain.startTick();
     }
 
     private void post(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {

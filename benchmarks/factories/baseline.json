@@ -1,0 +1,22 @@
+{
+  "verified": true,
+  "ids": 293,
+  "saved": true,
+  "notes": [
+    "[field] ready=0 chunks=486 be=21420 create=16233 fans=134",
+    "[field] ready=1 chunks=297 be=13986 create=9918 fans=71",
+    "[field] ready=2 chunks=486 be=21420 create=16233 fans=134"
+  ],
+  "jars": [
+    "49f9758b2d0250214d75e9feeeb393f4993ad39c2f0f1d3154f7b59f601a1eca",
+    "ee75f8641c6957fab5c0b7e32bf67fb6514591c1416a5851acdf7e6189a8b474"
+  ],
+  "regions": [
+    3276,
+    2964,
+    2587,
+    2251,
+    1992,
+    1809
+  ]
+}

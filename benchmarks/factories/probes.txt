@@ -1,0 +1,11 @@
+{
+  "jars": {
+    "tuned": "a959efd99b0e025459b417740e099382e5887786309f20f44c167baffdcdc51a",
+    "repeat": "fd72ac2f48f5dc5426121b0018985a77720a6c1d33be9ac434c608b94529cf9d"
+  },
+  "entries": {
+    "META-INF/neoforge.mods.toml": "0b9706c63b5bea102561b4705fff5450da38754aa1b93a48d2379327f0e9e29f",
+    "bench105/Pilot.class": "8b18bd0073dcdaeb95af8cb95c7df1be3b3505cc4962bc0de1684770c9fe8515",
+    "bench105/Probe.class": "a8f47ed749e8462212072b5416edf0a26ed29bf6caaf1bec0086593350921d65"
+  }
+}

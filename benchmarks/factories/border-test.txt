@@ -1,0 +1,8 @@
+44630eec1c54ad75bc02f296978e18b8f634719cb074ec2a2012fe5a35afcec7
+[107] fast=false type=BracketedKineticBlockEntity loaded=true ns=6539900 deferred=0 pending=0
+[107] control rpm=-16.0
+[107] fast=true type=BracketedKineticBlockEntity loaded=false ns=1186800 deferred=3 pending=3
+[107] pending=3 checked=0 stale=0 src=32.0 removed=false atSource=true target=true
+[107] pending=4 checked=1 stale=0 src=32.0 removed=false atSource=true target=true
+[107] replay=1 rpm=-16.0 disconnected=0.0 promotions=1 overflow=0
+[107] unloaded pending=0

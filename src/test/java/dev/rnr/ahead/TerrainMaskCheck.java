@@ -39,6 +39,26 @@ final class TerrainMaskCheck {
             }
             if (mask.clear(x,y,z,u,v,w)!=clear) throw new AssertionError("collision "+n);
         }
+        java.util.Arrays.fill(cells,AIR);
+        cells[5*256+5*16+5]=15; // bottom slab
+        mask=new TerrainMask(cells);
+        if (!mask.detailed(5,5,5,5,5,5,5.1,5.5,5.1,5.9,5.9,5.9)
+                || mask.detailed(5,5,5,5,5,5,5.1,5.49,5.1,5.9,5.9,5.9))
+            throw new AssertionError("slab contact");
+        for(int bits=4;bits<256;bits++){
+            cells[5*256+5*16+5]=(byte)bits;
+            mask=new TerrainMask(cells);
+            for(int i=0;i<8;i++){
+                double x=5.1+(i&1)*.5,z=5.1+(i&2)*.25,y=5.1+(i&4)*.125;
+                if (mask.detailed(5,5,5,5,5,5,x,y,z,x+.3,y+.3,z+.3)!=((bits&(1<<i))==0))
+                    throw new AssertionError("octant "+bits+"/"+i);
+            }
+        }
+        cells[5*256+5*16+4]=UNKNOWN;
+        cells[5*256+5*16+5]=AIR;
+        if(new TerrainMask(cells).detailed(5,5,5,5,5,5,5.1,5.5,5.1,5.9,5.9,5.9))
+            throw new AssertionError("unknown overhang");
+        System.out.println("PASS terrain octants=2016");
         System.out.println("PASS terrain rays=393216 paths=4096 volumes=8192");
     }
 }

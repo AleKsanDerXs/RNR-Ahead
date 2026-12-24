@@ -1,0 +1,60 @@
+{
+  "neighbors": [
+    {
+      "sha": "afadf1622ace48c0d1c8052de04509a2f72964a61ab55d7605f9142588a4620c",
+      "chunks": 275
+    },
+    {
+      "sha": "b56396b5e485948f4605fa871434b54424dca9c7471a05a3c7ba8f7764b3dafa",
+      "chunks": 110
+    },
+    {
+      "sha": "ebdeaf93394e34342914b285a7dba40d3004ccdd76227cb166ad4b91e45615e0",
+      "chunks": 120
+    },
+    {
+      "sha": "602e8750bff51d818b75b8474480ee0da928829f0c0d259456c5e38d4dc4e5fb",
+      "chunks": 288
+    },
+    {
+      "sha": "d2a8509b7a251cfe9eee5e6461ef3bec5eec4af44fd8d698030dcc1b292774a1",
+      "chunks": 156
+    },
+    {
+      "sha": "d9ff0f02c9d372ef06a6edbb4becf47c81adc2370914b5566514d4b61e28684d",
+      "chunks": 299
+    },
+    {
+      "sha": "6b20a9e88da1eab5b015fb030e0da4ce861d4113ea4e0745797997f3722c73c2",
+      "chunks": 276
+    },
+    {
+      "sha": "423005d1e4225fb472865d22207b49aa0a334652072e93b2168022cb5e0ad8de",
+      "chunks": 144
+    },
+    {
+      "sha": "6ef0632b801a444b6bcab1ef7341baee7696f39a59ef91c1ffda85bb638abf62",
+      "chunks": 276
+    }
+  ],
+  "verified": true,
+  "ids": 293,
+  "saved": true,
+  "notes": [
+    "[field] ready=0 chunks=486 be=21420 create=16233 fans=134",
+    "[field] ready=1 chunks=297 be=13986 create=9918 fans=71",
+    "[field] ready=2 chunks=486 be=21420 create=16233 fans=134"
+  ],
+  "jars": [
+    "a959efd99b0e025459b417740e099382e5887786309f20f44c167baffdcdc51a",
+    "f3d67841e7b25ea75f77fa924d72817df29fa1ad8958183c2680f3583979065d"
+  ],
+  "regions": [
+    3276,
+    2964,
+    2587,
+    2251,
+    1992,
+    1809
+  ]
+}

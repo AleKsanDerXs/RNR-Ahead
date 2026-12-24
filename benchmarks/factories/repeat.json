@@ -1,0 +1,23 @@
+{
+  "neighbors": [],
+  "verified": true,
+  "ids": 293,
+  "saved": true,
+  "notes": [
+    "[field] ready=0 chunks=486 be=21420 create=16233 fans=134",
+    "[field] ready=1 chunks=297 be=13986 create=9918 fans=71",
+    "[field] ready=2 chunks=486 be=21420 create=16233 fans=134"
+  ],
+  "jars": [
+    "fd72ac2f48f5dc5426121b0018985a77720a6c1d33be9ac434c608b94529cf9d",
+    "f3d67841e7b25ea75f77fa924d72817df29fa1ad8958183c2680f3583979065d"
+  ],
+  "regions": [
+    3276,
+    2964,
+    2587,
+    2251,
+    1992,
+    1809
+  ]
+}

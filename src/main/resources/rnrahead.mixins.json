@@ -4,6 +4,6 @@
   "minVersion": "0.8",
   "package": "dev.rnr.ahead.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["EntityBoundsMixin", "SectionMixin", "TerrainRevision", "TerrainCollision", "TerrainWalk", "TerrainFan"],
+  "mixins": ["EntityBoundsMixin", "SectionMixin", "TerrainRevision", "TerrainCollision", "TerrainWalk", "TerrainFan", "TerrainLithium"],
   "injectors": { "defaultRequire": 1 }
 }
