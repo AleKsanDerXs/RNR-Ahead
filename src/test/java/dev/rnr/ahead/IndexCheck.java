@@ -24,6 +24,9 @@ public final class IndexCheck {
                 double y = random.nextInt(-80, 81) / 2.0;
                 double z = random.nextInt(-80, 81) / 2.0;
                 double side = q%31 == 0 ? 100 : random.nextDouble(10);
+                // Offset the slice by one row to cover the second worker's local numbering.
+                double[] request = {0,0,0,0,0,0,x,y,z,x+side,y+side,z+side};
+                long[] exact = NeighborBatch.compute(bounds, request, 1, 2);
                 int moved = q%n;
                 dirty[moved >>> 6] = 1L << (moved & 63);
                 index.select(x,y,z,x+side,y+side,z+side,dirty,selection);
@@ -31,6 +34,8 @@ public final class IndexCheck {
                     int j = 6*i;
                     boolean overlap = bounds[j]<x+side && bounds[j+3]>x && bounds[j+1]<y+side
                         && bounds[j+4]>y && bounds[j+2]<z+side && bounds[j+5]>z;
+                    if (overlap != ((exact[i>>>6] & (1L << (i&63))) != 0))
+                        throw new AssertionError("wrong neighbor n="+n+" i="+i+" q="+q);
                     if ((overlap || moved==i) && (selection[i>>>6] & (1L << (i&63))) == 0)
                         throw new AssertionError("missing candidate n="+n+" i="+i+" q="+q);
                     checks++;

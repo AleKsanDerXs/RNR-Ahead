@@ -37,6 +37,10 @@ public final class Benchmark {
     public Benchmark() throws Exception {
         if (!Boolean.getBoolean("rnrahead.bench") || !Files.isRegularFile(Path.of("excluded-mods-manifest.json")))
             throw new IllegalStateException("Isolated test only");
+        if (Boolean.getBoolean("rnrahead.neighbors")) {
+            new NeighborCheck();
+            return;
+        }
         if (mod) {
             var hook = Class.forName("dev.rnr.ahead.Ahead");
             begin = hook.getMethod("beginBenchmark", int.class, boolean.class);

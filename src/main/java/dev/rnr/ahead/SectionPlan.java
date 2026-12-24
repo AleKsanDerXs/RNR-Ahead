@@ -11,7 +11,7 @@ public final class SectionPlan {
     private final Ahead owner;
     private final long generation;
     private final EntityAccess[] members;
-    private final long[] dirty, selected;
+    private final long[] dirty, selected, changed;
     private final int[] expected;
     private final CompletableFuture<SpatialIndex> future;
     private boolean invalid;
@@ -24,6 +24,7 @@ public final class SectionPlan {
         members = new EntityAccess[storage.size()];
         dirty = new long[(members.length + 63) >>> 6];
         selected = new long[dirty.length];
+        changed = owner.mode() >= 3 ? new long[dirty.length] : null;
         expected = new int[members.length];
         double[] bounds = new double[6 * members.length];
         int i = 0;
@@ -31,7 +32,7 @@ public final class SectionPlan {
             var entity = (EntityAccess) item;
             var b = entity.getBoundingBox().inflate(0.5);
             members[i] = entity;
-            ((Watch.Target) entity).ahead$watch(new Watch(b, dirty, i));
+            ((Watch.Target) entity).ahead$watch(new Watch(b, dirty, changed, i));
             int offset = 6 * i++;
             bounds[offset] = b.minX;
             bounds[offset+1] = b.minY;
@@ -78,16 +79,17 @@ public final class SectionPlan {
                 owner.pending++;
                 return false;
             }
-            index.select(query.minX, query.minY, query.minZ, query.maxX, query.maxY, query.maxZ, dirty, selected);
+            boolean ready = owner.batch != null && owner.batch.read(this, members, changed, query, selected, owner);
+            if (!ready) index.select(query.minX, query.minY, query.minZ, query.maxX, query.maxY, query.maxZ, dirty, selected);
             expectedCount = seen = 0;
             mismatch = false;
             for (int w = 0; w < selected.length; w++) {
                 long mask = selected[w];
                 owner.candidates += Long.bitCount(mask);
-                owner.moved += Long.bitCount(dirty[w]);
+                if (!ready) owner.moved += Long.bitCount(dirty[w]);
                 while (mask != 0) {
                     int slot = (w << 6) + Long.numberOfTrailingZeros(mask);
-                    if (members[slot].getBoundingBox().intersects(query)) expected[expectedCount++] = slot;
+                    if (ready || members[slot].getBoundingBox().intersects(query)) expected[expectedCount++] = slot;
                     mask &= mask - 1;
                 }
             }

@@ -18,6 +18,9 @@ public final class Ahead {
     private static final boolean LAB = Boolean.getBoolean("rnrahead.bench");
     private int benchMode = LAB ? 0 : -1;
     private long generation;
+    NeighborBatch batch;
+    long batchHits;
+    private long priorBatchHits;
     private final long[] before = new long[5];
     private int tick = -1, submissions;
     private boolean failed;
@@ -53,13 +56,27 @@ public final class Ahead {
         return a != null && a.server != null && a.server.isSameThread() && !a.failed ? a : null;
     }
 
+    public static void prepareNeighbors(net.minecraft.world.level.entity.EntityAccess[] members,
+                                        net.minecraft.world.phys.AABB[] boxes, boolean parallel) {
+        Ahead a = current();
+        if (!LAB || a == null || a.benchMode != 0 || a.batch != null)
+            throw new IllegalStateException("Invalid prefetch scope");
+        if (parallel && a.workers.getQueue().remainingCapacity() < 2) return;
+        try {
+            a.batch = new NeighborBatch(members, boxes, parallel ? a.workers : Runnable::run);
+        } catch (RejectedExecutionException ignored) {
+            // The inline index remains available when the queue fills.
+        }
+    }
+
     // Only the fixture opens an indexed scope. Its predicates are read-only.
     public static void beginBenchmark(int mode, boolean fresh) {
         Ahead a = current();
-        if (!LAB || a == null || mode < 0 || mode > 2 || a.benchMode != 0)
+        if (!LAB || a == null || mode < 0 || mode > 4 || a.benchMode != 0)
             throw new IllegalStateException("Invalid benchmark scope");
         if (fresh) a.generation++;
         a.benchMode = mode;
+        a.priorBatchHits = a.batchHits;
         a.before[0] = a.hits;
         a.before[1] = a.pending;
         a.before[2] = a.submitted;
@@ -70,7 +87,11 @@ public final class Ahead {
     public static long[] endBenchmark() {
         Ahead a = current();
         if (!LAB || a == null) throw new IllegalStateException("Benchmark disabled");
+        boolean prepared = a.benchMode >= 3;
         a.benchMode = 0;
+        a.batch = null;
+        if (prepared) return new long[]{a.hits-a.before[0], a.pending-a.before[1], a.submitted-a.before[2],
+            a.candidates-a.before[3], a.moved-a.before[4], a.batchHits-a.priorBatchHits};
         return new long[]{a.hits-a.before[0], a.pending-a.before[1], a.submitted-a.before[2],
                           a.candidates-a.before[3], a.moved-a.before[4]};
     }
@@ -95,7 +116,7 @@ public final class Ahead {
     CompletableFuture<SpatialIndex> submit(double[] bounds) {
         submitted++;
         // Deliberately capture only the detached numeric buffer.
-        if (benchMode == 1) return CompletableFuture.completedFuture(new SpatialIndex(bounds));
+        if (benchMode == 1 || benchMode >= 3) return CompletableFuture.completedFuture(new SpatialIndex(bounds));
         return CompletableFuture.supplyAsync(() -> new SpatialIndex(bounds), workers);
     }
 
