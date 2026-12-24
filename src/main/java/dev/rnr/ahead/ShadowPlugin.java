@@ -9,6 +9,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /** Keep the ordinary game bytecode intact when diagnostics are off. */
 public final class ShadowPlugin implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String target, String mixin) {
+        if (mixin.endsWith(".FactoryTick") || mixin.endsWith(".FactoryRead"))
+            return Boolean.getBoolean("rnrahead.chunks") && Boolean.getBoolean("rnrahead.learn");
         if (mixin.contains(".Terrain") && !Boolean.getBoolean("rnrahead.terrain")) return false;
         return Boolean.getBoolean("rnrahead.shadow");
     }

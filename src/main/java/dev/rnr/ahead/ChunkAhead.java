@@ -20,19 +20,22 @@ public final class ChunkAhead {
     private final Map<UUID,Track> tracks=new LinkedHashMap<>();
     private final long[] stats=new long[12];
     private boolean enabled;
+    private FactoryMemory memory;
     private int rotation, quietTicks;
     private long tickStart;
     private static final int EXTRA=3;
     private static final class Track {
         double x,z;
-        int lastX,lastZ,dx,dz,seen;
+        int lastX,lastZ,dx,dz,seen=Integer.MIN_VALUE,view;
         long directed=Long.MIN_VALUE, previous=Long.MIN_VALUE;
+        final ArrayList<FactoryMemory.Edge> learned=new ArrayList<>(8);
         final ArrayDeque<Long> factories=new ArrayDeque<>();
     }
     private static final class Lease {
         final ChunkPos pos;
         final int start;
         final boolean moving;
+        FactoryMemory.Edge edge;
         boolean ready;
         Lease(ChunkPos p,int t,boolean m){pos=p;start=t;moving=m;}
     }
@@ -49,6 +52,11 @@ public final class ChunkAhead {
         quietTicks=rotation=0;
         enabled=true;
         instance=this;
+        // In learning mode only observed dependencies and motion can create tickets.
+        if(Boolean.getBoolean("rnrahead.learn")){
+            memory=new FactoryMemory(event.getServer());
+            return;
+        }
         Path file=Path.of("ahead-factories.tsv");
         if(!Files.isRegularFile(file))return;
         try(var rows=Files.newBufferedReader(file)){
@@ -82,6 +90,7 @@ public final class ChunkAhead {
     private void stop(ServerStoppingEvent event){
         var l=event.getServer().overworld();
         if(l!=null)release(l);
+        if(memory!=null){memory.close();memory=null;}
         tracks.clear();atlas.clear();instance=null;
     }
     private void release(ServerLevel l){
@@ -106,11 +115,20 @@ public final class ChunkAhead {
         if(level==null)return;
         long start=System.nanoTime();
         try{
+            if(memory!=null && memory.failed()){
+                enabled=false;
+                stats[11]++;
+                memory.close();memory=null;
+                release(level);
+                tracks.clear();
+                return;
+            }
             int radius=s.getPlayerList().getViewDistance();
             if(radius<2||radius>16){release(level);tracks.clear();return;}
             update(level,radius,s.getTickCount());
         }catch(RuntimeException failure){
             enabled=false;stats[11]++;
+            if(memory!=null){memory.close();memory=null;}
             release(level);
             LogUtils.getLogger().error("RNR Ahead chunk prediction disabled",failure);
         }finally{
@@ -126,8 +144,10 @@ public final class ChunkAhead {
             ChunkPos here=player.chunkPosition();
             double dx=player.getX()-track.x,dz=player.getZ()-track.z;
             int distance=Math.max(Math.abs(here.x-track.lastX),Math.abs(here.z-track.lastZ));
-            boolean reset=track.seen!=now-1||Math.abs(dx)>8||Math.abs(dz)>8;
+            boolean reset=track.view!=radius||track.seen!=now-1||Math.abs(dx)>8||Math.abs(dz)>8;
             if(reset||distance>0){
+                if(memory!=null)memory.approach(track.learned,here,radius,now,track.lastX,track.lastZ,reset);
+                track.view=radius;
                 track.lastX=here.x;track.lastZ=here.z;track.factories.clear();
                 factoryRing(track,here,radius);
                 track.directed=Long.MIN_VALUE;
@@ -153,14 +173,15 @@ public final class ChunkAhead {
             if(!h.ready && cache.getChunkNow(pos.x,pos.z)!=null){
                 h.ready=true;stats[h.moving?3:2]++;stats[4]+=now-h.start;
             }
-            boolean near=false;
+            boolean near=false,entered=false;
             for(var t:tracks.values()){
                 int d=Math.max(Math.abs(t.lastX-pos.x),Math.abs(t.lastZ-pos.z));
                 if(d<=radius+(h.moving?2:EXTRA))near=true;
-                if(d<=radius && h.ready){stats[5]++;near=false;break;}
+                if(d<=radius && h.ready){stats[5]++;near=false;entered=true;break;}
             }
             if(!near || now-h.start>=TTL){
                 if(!h.ready)stats[6]++;
+                if(h.edge!=null && !entered)h.edge.outstanding=false;
                 cache.removeRegionTicket(HINT,pos,0,e.getKey());it.remove();
             }else if(!h.ready)pending++;
         }
@@ -174,14 +195,22 @@ public final class ChunkAhead {
             if(i++<skip)continue;
             long key=t.directed;
             boolean moving=key!=Long.MIN_VALUE;
+            FactoryMemory.Edge edge=null;
             if(moving)t.directed=Long.MIN_VALUE;
-            else if(leases.size()<LIMIT-2 && !t.factories.isEmpty())key=t.factories.removeFirst();
+            else if(leases.size()<LIMIT-2 && !t.learned.isEmpty()){
+                edge=t.learned.remove(t.learned.size()-1);
+                if(!memory.valid(edge,cache,now))continue;
+                key=edge.target;
+            }else if(leases.size()<LIMIT-2 && !t.factories.isEmpty())key=t.factories.removeFirst();
             else continue;
             if(leases.containsKey(key))continue;
             var pos=new ChunkPos(key);
             if(!l.getWorldBorder().isWithinBounds(pos) || cache.getChunkNow(pos.x,pos.z)!=null)continue;
-            leases.put(key,new Lease(pos,now,moving));
+            Lease lease=new Lease(pos,now,moving);
+            lease.edge=edge;
+            leases.put(key,lease);
             cache.addRegionTicket(HINT,pos,0,key);
+            if(edge!=null)memory.request(edge,now);
             stats[moving?1:0]++;
             stats[7]=Math.max(stats[7],leases.size());
             if(--budget==0||leases.size()>=LIMIT)return;
