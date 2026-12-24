@@ -1,0 +1,14 @@
+{
+  "plain": {
+    "META-INF/neoforge.mods.toml": "503f84d1713d9219be62f519a24d83f7a9f8ebec0fc17708e6ebad814f9fdd31",
+    "dev/rnr/ahead/bench/Benchmark.class": "fbf2eeec708a30bb79145cda688d23aad8cdd3cde83415174ebaffa35b0f115b"
+  },
+  "trial": {
+    "META-INF/neoforge.mods.toml": "503f84d1713d9219be62f519a24d83f7a9f8ebec0fc17708e6ebad814f9fdd31",
+    "dev/rnr/ahead/bench/Benchmark.class": "fbf2eeec708a30bb79145cda688d23aad8cdd3cde83415174ebaffa35b0f115b"
+  },
+  "repeat": {
+    "META-INF/neoforge.mods.toml": "503f84d1713d9219be62f519a24d83f7a9f8ebec0fc17708e6ebad814f9fdd31",
+    "dev/rnr/ahead/bench/Benchmark.class": "fbf2eeec708a30bb79145cda688d23aad8cdd3cde83415174ebaffa35b0f115b"
+  }
+}

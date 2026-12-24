@@ -42,7 +42,7 @@ abstract class SectionMixin<T extends EntityAccess> {
     @WrapMethod(method = "getEntities(Lnet/minecraft/world/phys/AABB;Lnet/minecraft/util/AbortableIterationConsumer;)Lnet/minecraft/util/AbortableIterationConsumer$Continuation;")
     private Continuation ahead$shadow(AABB box, AbortableIterationConsumer<T> consumer, Operation<Continuation> vanilla) {
         Ahead a = Ahead.current();
-        if (a == null || ahead$inside || storage.size() < 32 || storage.size() > 256)
+        if (a == null || a.mode() == 0 || ahead$inside || storage.size() < 32 || storage.size() > 256)
             return vanilla.call(box, consumer);
         if (ahead$plan != null && ahead$plan.expired(a, storage.size())) ahead$discard();
         if (ahead$plan == null && ++ahead$requests >= 8) {
@@ -54,6 +54,7 @@ abstract class SectionMixin<T extends EntityAccess> {
 
         ahead$inside = true;
         try {
+            if (a.mode() > 0) return plan.deliver(consumer);
             AbortableIterationConsumer<T> compare = entity -> {
                 plan.observe(entity);
                 return consumer.accept(entity);

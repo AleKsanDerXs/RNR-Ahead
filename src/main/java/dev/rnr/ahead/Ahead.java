@@ -15,6 +15,10 @@ public final class Ahead {
     private static volatile Ahead active;
     private MinecraftServer server;
     private ThreadPoolExecutor workers;
+    private static final boolean LAB = Boolean.getBoolean("rnrahead.bench");
+    private int benchMode = LAB ? 0 : -1;
+    private long generation;
+    private final long[] before = new long[5];
     private int tick = -1, submissions;
     private boolean failed;
     long submitted, budgetSkips, pending, hits, scans, candidates, moved, invalidations, mismatches;
@@ -49,6 +53,31 @@ public final class Ahead {
         return a != null && a.server != null && a.server.isSameThread() && !a.failed ? a : null;
     }
 
+    // Only the fixture opens an indexed scope. Its predicates are read-only.
+    public static void beginBenchmark(int mode, boolean fresh) {
+        Ahead a = current();
+        if (!LAB || a == null || mode < 0 || mode > 2 || a.benchMode != 0)
+            throw new IllegalStateException("Invalid benchmark scope");
+        if (fresh) a.generation++;
+        a.benchMode = mode;
+        a.before[0] = a.hits;
+        a.before[1] = a.pending;
+        a.before[2] = a.submitted;
+        a.before[3] = a.candidates;
+        a.before[4] = a.moved;
+    }
+
+    public static long[] endBenchmark() {
+        Ahead a = current();
+        if (!LAB || a == null) throw new IllegalStateException("Benchmark disabled");
+        a.benchMode = 0;
+        return new long[]{a.hits-a.before[0], a.pending-a.before[1], a.submitted-a.before[2],
+                          a.candidates-a.before[3], a.moved-a.before[4]};
+    }
+
+    public int mode() { return benchMode; }
+    long generation() { return generation; }
+
     boolean reserve() {
         int now = server.getTickCount();
         if (now != tick) {
@@ -66,6 +95,7 @@ public final class Ahead {
     CompletableFuture<SpatialIndex> submit(double[] bounds) {
         submitted++;
         // Deliberately capture only the detached numeric buffer.
+        if (benchMode == 1) return CompletableFuture.completedFuture(new SpatialIndex(bounds));
         return CompletableFuture.supplyAsync(() -> new SpatialIndex(bounds), workers);
     }
 

@@ -6,9 +6,10 @@ import net.minecraft.util.ClassInstanceMultiMap;
 import net.minecraft.world.level.entity.EntityAccess;
 import net.minecraft.world.phys.AABB;
 
-/** Mutable only on the server thread. Never supplies an answer to gameplay. */
+/** Mutable only on the server thread. Only read-only benchmark queries may consume predictions. */
 public final class SectionPlan {
     private final Ahead owner;
+    private final long generation;
     private final EntityAccess[] members;
     private final long[] dirty, selected;
     private final int[] expected;
@@ -19,6 +20,7 @@ public final class SectionPlan {
 
     private SectionPlan(Ahead owner, ClassInstanceMultiMap<?> storage) {
         this.owner = owner;
+        generation = owner.generation();
         members = new EntityAccess[storage.size()];
         dirty = new long[(members.length + 63) >>> 6];
         selected = new long[dirty.length];
@@ -62,7 +64,7 @@ public final class SectionPlan {
     }
 
     public boolean expired(Ahead a, int size) {
-        if (invalid || owner != a || size != members.length) return true;
+        if (invalid || generation != a.generation() || owner != a || size != members.length) return true;
         int count = 0;
         for (long word : dirty) count += Long.bitCount(word);
         return count > size / 4;
@@ -97,6 +99,18 @@ public final class SectionPlan {
         } finally {
             owner.queryNs += System.nanoTime() - start;
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends EntityAccess> AbortableIterationConsumer.Continuation deliver(AbortableIterationConsumer<T> sink) {
+        // Members come from the same typed storage as the original consumer.
+        if (owner.mode() <= 0 || invalid) throw new IllegalStateException("Not a read-only trial");
+        owner.hits++;
+        for (int i = 0; i < expectedCount; i++) {
+            if (sink.accept((T) members[expected[i]]).shouldAbort())
+                return AbortableIterationConsumer.Continuation.ABORT;
+        }
+        return AbortableIterationConsumer.Continuation.CONTINUE;
     }
 
     public void observe(EntityAccess actual) {

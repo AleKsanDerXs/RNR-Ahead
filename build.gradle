@@ -36,3 +36,16 @@ tasks.register('fixtureJar', Jar) {
     archiveBaseName = 'aheadcheck'
     destinationDirectory = layout.buildDirectory.dir('test-fixtures')
 }
+
+def compileBenchmark = tasks.register('compileBenchmark', JavaCompile) {
+    source = fileTree('src/bench/java') { include '**/*.java' }
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('classes/benchmark')
+}
+
+tasks.register('benchmarkJar', Jar) {
+    from compileBenchmark
+    from 'src/bench/resources'
+    archiveBaseName = 'aheadbench'
+    destinationDirectory = layout.buildDirectory.dir('test-fixtures')
+}
