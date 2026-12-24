@@ -1,0 +1,18 @@
+{
+  "memory": [
+    "waits=1 waitNs=2000000 learned=1 submitted=1 readyAtRead=0 lateAtRead=0 stale=0 evicted=0"
+  ],
+  "verified": true,
+  "ids": 27,
+  "saved": true,
+  "route": [
+    "[field] ready=0 chunks=81 be=0 create=0 fans=0"
+  ],
+  "jars": [
+    "1b5b585409a6d4d9b64e953d926afa62bf8a780d97cf732fa17351f47e8cb468",
+    "d20724e1bfbd81fd5b60ffcfe51a01855234e1509d139193d91b5fdc5cfe4f77"
+  ],
+  "atlas": "45203f610b594e9835f5e667014291e8d160d00da823925d862bb0b257b6ecfd",
+  "sites": 2,
+  "active": true
+}

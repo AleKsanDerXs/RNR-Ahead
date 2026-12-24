@@ -1,0 +1,28 @@
+{
+  "run": "control3",
+  "wallSeconds": 231.5723,
+  "jvmCpuSeconds": 924.3906,
+  "jvmAverageCores": 3.9918,
+  "revisitSampleTicks": 1180,
+  "revisitWorkerMsPerTick": 90.625,
+  "threadsCpuSeconds": {
+    "other": 25.25,
+    "fork": 0.0,
+    "worker": 377.4844,
+    "server": 142.0781,
+    "netty": 0.0,
+    "skein": 0.0469
+  },
+  "hostCores": 8,
+  "hostAverageCores": 6.5525,
+  "hostMeanPercent": [
+    83.03,
+    78.44,
+    84.36,
+    76.93,
+    82.11,
+    78.95,
+    86.21,
+    85.23
+  ]
+}

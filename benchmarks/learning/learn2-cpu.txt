@@ -1,0 +1,28 @@
+{
+  "run": "learn2",
+  "wallSeconds": 204.7863,
+  "jvmCpuSeconds": 516.2344,
+  "jvmAverageCores": 2.5208,
+  "revisitSampleTicks": 1200,
+  "revisitWorkerMsPerTick": 5.7943,
+  "threadsCpuSeconds": {
+    "other": 15.625,
+    "fork": 0.0,
+    "worker": 152.75,
+    "server": 103.5469,
+    "netty": 0.0,
+    "skein": 0.0469
+  },
+  "hostCores": 8,
+  "hostAverageCores": 4.0244,
+  "hostMeanPercent": [
+    52.91,
+    47.78,
+    58.68,
+    45.5,
+    54.17,
+    38.92,
+    55.55,
+    48.93
+  ]
+}

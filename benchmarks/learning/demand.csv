@@ -1,0 +1,5 @@
+file,main,createTicker,createChunk,createManaged,entities,collisions,paths,anySpatial,createSpatial,createOffMain,createWithoutChunks,cache,managed,skeinRandom,chunkWaitMs,createWaitMs,wire,wireChunk,wireManaged
+before-1909.jfr,5005,751,19,0,159,154,61,352,27,0,732,121,5,234,0.000,0.000,22,1,0
+before-1924.jfr,7601,1240,32,1,240,240,95,547,63,0,1208,213,9,379,0.000,0.000,29,1,0
+before-1939.jfr,5796,679,19,1,169,202,89,427,25,0,660,153,6,306,0.000,0.000,16,0,0
+before-1954.jfr,3961,628,18,0,132,136,55,306,18,0,610,110,2,193,0.000,0.000,22,0,0

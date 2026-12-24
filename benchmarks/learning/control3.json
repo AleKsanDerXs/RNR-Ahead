@@ -1,0 +1,24 @@
+{
+  "memory": [],
+  "verified": true,
+  "ids": 293,
+  "saved": true,
+  "route": [
+    "[field] ready=0 chunks=486 be=21420 create=16233 fans=134",
+    "[field] ready=1 chunks=297 be=13986 create=9918 fans=71",
+    "[field] ready=2 chunks=486 be=21420 create=16233 fans=134",
+    "[field] ready=3 chunks=297 be=7786 create=6364 fans=63",
+    "[field] ready=4 chunks=486 be=21420 create=16233 fans=134"
+  ],
+  "jars": [
+    "1b5b585409a6d4d9b64e953d926afa62bf8a780d97cf732fa17351f47e8cb468",
+    "d20724e1bfbd81fd5b60ffcfe51a01855234e1509d139193d91b5fdc5cfe4f77"
+  ],
+  "atlas": "a428ececa279c33f614e66c07ee022b49ee1f11318c2ab55b04ddeed460c579d",
+  "sites": 485,
+  "active": false,
+  "distances": [
+    10,
+    6
+  ]
+}
