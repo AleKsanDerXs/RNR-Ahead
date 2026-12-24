@@ -5,6 +5,10 @@ import java.util.Random;
 /** Compare every broad-phase answer with an exhaustive 3D intersection test. */
 public final class IndexCheck {
     public static void main(String[] args) {
+        if (QueryHistory.choose(63,63,0,false) || QueryHistory.choose(100,74,0,false)
+                || !QueryHistory.choose(100,75,0,false) || QueryHistory.choose(100,100,59,true)
+                || !QueryHistory.choose(100,60,60,true))
+            throw new AssertionError("adaptive mode threshold");
         Random random = new Random(3416961L);
         int queries = 0, checks = 0;
         for (int n : new int[]{1, 32, 63, 64, 65, 127, 128, 144, 256}) {

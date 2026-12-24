@@ -13,6 +13,7 @@ final class NeighborBatch {
     private final CompletableFuture<long[]> first, second;
     private SectionPlan bound;
     private int cursor;
+    private boolean tooManyChanges;
 
     NeighborBatch(EntityAccess[] group, AABB[] areas, Executor executor) {
         if (group.length < 32 || group.length > 256 || areas.length < 2 || areas.length > 4096)
@@ -75,7 +76,6 @@ final class NeighborBatch {
     }
 
     boolean read(SectionPlan plan, EntityAccess[] live, long[] changed, AABB box, long[] out, Ahead owner) {
-        if (plan != bound && !bind(plan, live, changed)) return false;
         // Sequential dispatch is the common case. Unscheduled requests stay on the inline index.
         if (queries[cursor] != box) {
             int row = 0;
@@ -85,6 +85,25 @@ final class NeighborBatch {
         }
         int row = cursor;
         if (++cursor == queries.length) cursor = 0;
+        return readRow(plan, live, changed, box, row, out, owner);
+    }
+
+    boolean reuse() {
+        if (tooManyChanges || !first.isDone() || !second.isDone()) return false;
+        // Force a fresh comparison against the original snapshot before using any cached bit.
+        bound = null;
+        return true;
+    }
+
+    boolean readRow(SectionPlan plan, EntityAccess[] live, long[] changed, AABB box, int row, long[] out, Ahead owner) {
+        if (plan != bound && !bind(plan, live, changed)) return false;
+        if (tooManyChanges) return false;
+        int count = 0;
+        for (long word : changed) count += Long.bitCount(word);
+        if (count > live.length / 16) {
+            tooManyChanges = true;
+            return false;
+        }
         long[] rows = (row < split ? first : second).getNow(null);
         if (rows == null) {
             owner.pending++;

@@ -14,6 +14,7 @@ public final class SectionPlan {
     private final long[] dirty, selected, changed;
     private final int[] expected;
     private final CompletableFuture<SpatialIndex> future;
+    private QueryHistory history;
     private boolean invalid;
     private int expectedCount, seen;
     private boolean mismatch;
@@ -24,7 +25,7 @@ public final class SectionPlan {
         members = new EntityAccess[storage.size()];
         dirty = new long[(members.length + 63) >>> 6];
         selected = new long[dirty.length];
-        changed = owner.mode() >= 3 ? new long[dirty.length] : null;
+        changed = owner.mode() >= 3 || owner.adaptive() ? new long[dirty.length] : null;
         expected = new int[members.length];
         double[] bounds = new double[6 * members.length];
         int i = 0;
@@ -71,6 +72,12 @@ public final class SectionPlan {
         return count > size / 4;
     }
 
+    boolean finishTick() {
+        if (!invalid && owner.generation() == generation && history.finish(owner, members)) return true;
+        history = null;
+        return false;
+    }
+
     public boolean predict(AABB query) {
         long start = System.nanoTime();
         try {
@@ -79,7 +86,9 @@ public final class SectionPlan {
                 owner.pending++;
                 return false;
             }
-            boolean ready = owner.batch != null && owner.batch.read(this, members, changed, query, selected, owner);
+            if (history == null && owner.adaptive()) history = owner.track(this);
+            boolean ready = history != null ? history.read(this, members, changed, query, selected, owner)
+                : owner.batch != null && owner.batch.read(this, members, changed, query, selected, owner);
             if (!ready) index.select(query.minX, query.minY, query.minZ, query.maxX, query.maxY, query.maxZ, dirty, selected);
             expectedCount = seen = 0;
             mismatch = false;

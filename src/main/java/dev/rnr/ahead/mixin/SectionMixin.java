@@ -54,7 +54,7 @@ abstract class SectionMixin<T extends EntityAccess> {
 
         ahead$inside = true;
         try {
-            if (a.mode() > 0) return plan.deliver(consumer);
+            if (a.useAnswers()) return plan.deliver(consumer);
             AbortableIterationConsumer<T> compare = entity -> {
                 plan.observe(entity);
                 return consumer.accept(entity);
