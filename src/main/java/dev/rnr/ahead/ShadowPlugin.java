@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /** Keep the ordinary game bytecode intact when diagnostics are off. */
 public final class ShadowPlugin implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String target, String mixin) {
+        if (mixin.contains(".Terrain") && !Boolean.getBoolean("rnrahead.terrain")) return false;
         return Boolean.getBoolean("rnrahead.shadow");
     }
     @Override public void onLoad(String pkg) {}

@@ -9,6 +9,7 @@ public final class IndexCheck {
                 || !QueryHistory.choose(100,75,0,false) || QueryHistory.choose(100,100,59,true)
                 || !QueryHistory.choose(100,60,60,true))
             throw new AssertionError("adaptive mode threshold");
+        TerrainMaskCheck.run();
         Random random = new Random(3416961L);
         int queries = 0, checks = 0;
         for (int n : new int[]{1, 32, 63, 64, 65, 127, 128, 144, 256}) {

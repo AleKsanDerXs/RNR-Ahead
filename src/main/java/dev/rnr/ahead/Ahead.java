@@ -13,6 +13,7 @@ import org.slf4j.Logger;
 public final class Ahead {
     static final Logger LOG = LogUtils.getLogger();
     private static volatile Ahead active;
+    final Terrain terrain=Terrain.ENABLED ? new Terrain(this) : null;
     private MinecraftServer server;
     private ThreadPoolExecutor workers;
     private static final boolean LAB = Boolean.getBoolean("rnrahead.bench");
@@ -35,7 +36,7 @@ public final class Ahead {
         if (Boolean.getBoolean("rnrahead.shadow")) {
             NeoForge.EVENT_BUS.addListener(this::start);
             NeoForge.EVENT_BUS.addListener(this::stop);
-            if (ADAPTIVE && !LAB) NeoForge.EVENT_BUS.addListener(
+            if ((ADAPTIVE || Terrain.ENABLED) && !LAB) NeoForge.EVENT_BUS.addListener(
                 net.neoforged.bus.api.EventPriority.LOWEST, this::post);
         }
     }
@@ -51,6 +52,7 @@ public final class Ahead {
 
     private void stop(ServerStoppingEvent event) {
         if (event.getServer() != server) return;
+        if (terrain!=null) LOG.info("RNR Ahead terrain {}", terrain.report());
         active = null;
         tracked.clear();
         workers.shutdownNow();
@@ -64,7 +66,9 @@ public final class Ahead {
     }
 
     private void post(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
-        if (event.getServer() == server) flush();
+        if (event.getServer() != server || failed) return;
+        flush();
+        if (terrain!=null) terrain.finish();
     }
 
     private void flush() {
@@ -155,6 +159,10 @@ public final class Ahead {
 
     public int mode() { return benchMode; }
     long generation() { return generation; }
+
+    CompletableFuture<TerrainMask> terrainJob(byte[] cells) {
+        return CompletableFuture.supplyAsync(() -> new TerrainMask(cells), workers);
+    }
 
     boolean reserve() { return reserve(1); }
 
