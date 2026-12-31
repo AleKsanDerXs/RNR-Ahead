@@ -1,0 +1,11 @@
+-javaagent:dispatch.jar=optimize
+-javaagent:command-queue.jar
+-Drnr.regions.groupRuns=true
+-Drnr.regions.sableGround=true
+-Drnr.regions.sableIslands=true
+-Drnr.regions.unloadGuard=true
+-Drnr.regions.spawnWarmup=true
+-Drnr.regions.ownerSpawn=true
+-Drnr.regions.backpacks=true
+-Drnr.regions.measureRadar=true
+-Drnr.nearest=on

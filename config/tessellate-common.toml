@@ -1,0 +1,16 @@
+[regions]
+enabled=true
+parallelTicking=false
+adaptiveThrottling=false
+asyncRegionLoops=false
+parallelNaturalSpawning=false
+scopedBlockEntityTicking=true
+workerThreads=6
+threadLocalRandom=true
+shardEntityStorage=true
+
+[compatibility]
+reportEndpoint=""
+reportApiKey=""
+rulesEndpoint=""
+rulesApiKey=""

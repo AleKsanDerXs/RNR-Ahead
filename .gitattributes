@@ -4,3 +4,6 @@
 *.jar binary
 gradlew text eol=lf
 *.bat text eol=crlf
+*.toml -text whitespace=cr-at-eol
+*.args text eol=lf
+*.py text eol=lf
