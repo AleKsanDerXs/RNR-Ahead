@@ -1,0 +1,153 @@
+{
+  "regions": {
+    "blocked": 0,
+    "clock": 9129,
+    "closed": "95eadf0e4db51eec3c19ebee0d6beb3624f1c4a3b75039cd8a545ee6e3427526",
+    "confirmed": 24,
+    "endOutput": 447744,
+    "inputAt100": 185856,
+    "leverCount": 6,
+    "manifest": "a02268231f1c381ed924bf70854edf2c6c45c024b0289e195434f6ea4561036d",
+    "maxTicks": 2,
+    "millStateAt100": "13b0ce2ceea08b951cfd8655de541998dc9a591cca37041d1864e0eb1518eb74",
+    "mills": 4224,
+    "mods": 292,
+    "outputAt100": 168960,
+    "pending": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "playerState": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+    "players": 40,
+    "readinessChecks": 59,
+    "readyAt": 289,
+    "recipes": "d891843387cae3adf1f3a66e6bcb573f85295d20dc4f3efe3c05eb14fbccc537",
+    "recording": "8aa7855d9e0008b9064f53ceb4efd61a815dc6d89693a90c3e92b6ecb92cb21a",
+    "remote": [
+      0,
+      1520,
+      0,
+      1520,
+      1520,
+      1520
+    ],
+    "samples": "209567f59172f4d1e19de0af59f1e85a92995c4d9a6f99bd12ad7395de8d77c4",
+    "ships": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+    "skips": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "steps": [
+      1520,
+      1520,
+      1520,
+      1520,
+      1520,
+      1520
+    ],
+    "stopped": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "table": true,
+    "unavailable": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  },
+  "skein": {
+    "blocked": 0,
+    "clock": 9052,
+    "closed": "6463a23a97fa056bbe9a5dfeb167694ffe88fca8aa76b6a7a6e6ac09fe1b684c",
+    "confirmed": 0,
+    "endOutput": 436480,
+    "inputAt100": 185856,
+    "leverCount": 6,
+    "manifest": "5922b15675ccb9167a3044a6a75a50176882ff4033e246fd149ea9a09d8f08ad",
+    "maxTicks": 0,
+    "millStateAt100": "13b0ce2ceea08b951cfd8655de541998dc9a591cca37041d1864e0eb1518eb74",
+    "mills": 4224,
+    "mods": 294,
+    "outputAt100": 168960,
+    "pending": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "playerState": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+    "players": 40,
+    "readinessChecks": 23,
+    "readyAt": 244,
+    "recipes": "b2444ae0698c93c3ea49adf2c461d51f3c6e6691d26899fe255b5ff516075b0a",
+    "recording": "3a345749be44e6a9d541cd2e62ef69d05263fdb10aa5a6b0cfbca1542d653256",
+    "remote": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "samples": "fa7d5243ef162ee54b05b3a30e7bc4c99baf70b74be0087ce4fa49fc7cb9f94a",
+    "ships": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+    "skips": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "steps": [
+      1520,
+      1520,
+      1520,
+      1520,
+      1520,
+      1520
+    ],
+    "stopped": [],
+    "table": true,
+    "unavailable": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  }
+}

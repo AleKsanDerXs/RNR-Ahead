@@ -34,6 +34,7 @@ public final class Controller {
     private static String refusal, reason="waiting for startup";
     private static final String CONFIG_RELOAD="Tessellate config reload deferred. Restart to apply settings";
     private static final RegionAdmission admission=new RegionAdmission();
+    private static final AdmissionChunks admissionChunks=new AdmissionChunks();
     private static final boolean RESUME_EXPEDITIONS=Boolean.getBoolean("rnr.regions.resumeAfterExpeditions");
 
     public Controller(){
@@ -63,7 +64,7 @@ public final class Controller {
         if(GroundUpdates.ENABLED)GroundUpdates.reset();
         if(ISLANDS){ShipIslands.reset();RapierSections.reset();}
         insideTick=transition=running=draining=shipFallback=false;
-        admission.stop();
+        admission.reset();
         Config.parallelTicking=false;
         Config.asyncRegionLoops=false;
         expeditions=ModList.get().isLoaded("expeditions");
@@ -336,6 +337,11 @@ public final class Controller {
         insideTick=true;
     }
 
+    private static boolean admissionBacklog(){
+        return BackpackLoads.outstanding() || BackpackLoads.busy()
+            || RegionWorkers.anyTaskInFlight() || DeferredMainThreadWork.pendingCount()!=0;
+    }
+
     private static void boundary(MinecraftServer server){
         if(ConfigGate.changed() && !configReported){
             configReported=true;
@@ -354,11 +360,14 @@ public final class Controller {
         if(ticket==null)return;
         boolean resuming=admission.waitingForArena();
         if(resuming && !admission.arenaReady(ticket,server.getTickCount(),ArenaBridge.canResume(server)))return;
-        // Keep the request visible until callbacks finish. A nested stop cancels it.
-        shipFallback=false;
-        BackpackLoads.flush();
+        // A start request must not force a cold chunk or steal a worker's pending writes.
+        // Leave serial service active. Access, save, movement and stop still own their fences.
+        if(!admission.quiescent(ticket, admissionBacklog()))return;
         Kernel.drain();
-        if(!admission.current(ticket))return;
+        // A cold Create/Simulated neighbor read can promote a chunk after the topology snapshot.
+        // Delay admission while the player windows are still loading. Do not override blocked owners.
+        if(!admission.quiescent(ticket, admissionBacklog() || !admissionChunks.ready(server)))return;
+        shipFallback=false;
         if(ShipState.pending()){shipInterlock(server,"pending assembly before start");return;}
         String issue=unsafe(server);
         boolean ships=ticket.discover(ShipState.ACTIVE.equals(issue));
@@ -430,7 +439,7 @@ public final class Controller {
                 if(action.startsWith("backpacks-") && !BackpackLoads.enable(action.equals("backpacks-on")))return 0;
                 String cause=refusal!=null?refusal:ConfigGate.changed()?CONFIG_RELOAD:reason;
                 String status=admission.waitingForArena()?"serial (waiting for expeditions)":admission.pending()?"pending":running?"parallel":"serial ("+cause+")";
-                String detail=BackpackLoads.status()+" spawn: "+SpawnWarmup.status()+" owner-spawn: "+SpawnPlan.status()+" kinetics: "+KineticHandoff.status()
+                String detail=BackpackLoads.status()+" "+admission.delayStatus()+" spawn: "+SpawnWarmup.status()+" owner-spawn: "+SpawnPlan.status()+" kinetics: "+KineticHandoff.status()
                     +(ISLANDS?" ships="+ShipIslands.activeShips()+" follow="+admission.following():"");
                 String queues=ISLANDS && IslandQueues.ENABLED?" "+IslandQueues.status():"";
                 String swaps=TickerSwap.ENABLED?" swaps: "+TickerSwap.status():"";

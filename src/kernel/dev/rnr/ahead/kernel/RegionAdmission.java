@@ -10,6 +10,32 @@ final class RegionAdmission {
     }
 
     private Ticket pending;
+    private Ticket deferred;
+    private long delayedStarts, delayedTicks;
+
+    // A pending start never owns a region. Keep the ticket revocable until a clean tick boundary.
+    boolean quiescent(Ticket ticket, boolean backlog){
+        if(!current(ticket))return false;
+        if(!backlog)return true;
+        if(deferred!=ticket){
+            deferred=ticket;
+            delayedStarts++;
+        }
+        delayedTicks++;
+        return false;
+    }
+
+    String delayStatus(){
+        return "admissionWaiting="+(pending!=null && pending==deferred)
+            +" delayedStarts="+delayedStarts+" delayedTicks="+delayedTicks;
+    }
+
+    void reset(){
+        stop();
+        deferred=null;
+        delayedStarts=delayedTicks=0;
+    }
+
     private boolean following, waitingForArena;
 
     boolean waitingForArena(){return waitingForArena;}
