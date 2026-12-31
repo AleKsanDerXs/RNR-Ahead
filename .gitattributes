@@ -7,3 +7,5 @@ gradlew text eol=lf
 *.toml -text whitespace=cr-at-eol
 *.args text eol=lf
 *.py text eol=lf
+benchmark160/**/*.csv text eol=lf
+benchmark164/**/*.csv text eol=lf
