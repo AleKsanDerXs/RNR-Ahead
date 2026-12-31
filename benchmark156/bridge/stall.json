@@ -1,0 +1,74 @@
+{
+  "regions": {
+    "firstTraveler": {
+      "mainCpuMs": 77.322314,
+      "mspt": 2015.339106,
+      "preMs": 1.651354,
+      "step": 132
+    },
+    "longFrameSamples": [
+      [
+        "Unsafe.park",
+        "LockSupport.parkNanos",
+        "BlockableEventLoop.waitForTasks",
+        "BlockableEventLoop.managedBlock",
+        "ServerChunkCache$MainThreadExecutor.managedBlock",
+        "ServerChunkCache.getChunk",
+        "Level.getChunk",
+        "LevelReader.getChunk",
+        "Level.getChunk",
+        "Level.getBlockState",
+        "TrackBlockEntity.manageFakeTracksAlong",
+        "TrackBlockEntity.mixinextras$bridge$manageFakeTracksAlong$45",
+        "TrackBlockEntity.mdc48668$rnrregions$lambda$ahead$curve$1$0",
+        "TrackHandoff.lambda$enqueue$0",
+        "PhaseStats.measure",
+        "DeferredMainThreadWork.lambda$drain$0",
+        "MainThreadBoundaries.replay",
+        "DeferredMainThreadWork.mixinextras$bridge$replay$20"
+      ]
+    ],
+    "slowestCommon": {
+      "mainCpuMs": 77.322314,
+      "mspt": 2015.339106,
+      "preMs": 1.651354,
+      "step": 132
+    }
+  },
+  "skein": {
+    "firstTraveler": {
+      "mainCpuMs": 73.381253,
+      "mspt": 1385.386349,
+      "preMs": 1.428406,
+      "step": 132
+    },
+    "longFrameSamples": [
+      [
+        "Unsafe.park",
+        "LockSupport.parkNanos",
+        "BlockableEventLoop.waitForTasks",
+        "BlockableEventLoop.managedBlock",
+        "ServerChunkCache$MainThreadExecutor.managedBlock",
+        "ServerChunkCache.getChunk$mixinextras$wrapped$137",
+        "ServerChunkCache.rnr88$guardChunkFetch",
+        "ServerChunkCache.getChunk",
+        "Level.redirect$cna000$be_tick_sleep$rnr$readFull",
+        "Level.getChunk",
+        "LevelReader.getChunk",
+        "Level.getChunk",
+        "Level.getBlockState",
+        "TrackBlockEntity.manageFakeTracksAlong",
+        "TrackBlockEntity.lazyTick",
+        "SmartBlockEntity.initialize",
+        "TrackBlockEntity.initialize",
+        "SmartBlockEntity.tick"
+      ]
+    ],
+    "slowestCommon": {
+      "mainCpuMs": 73.381253,
+      "mspt": 1385.386349,
+      "preMs": 1.428406,
+      "step": 132
+    }
+  }
+}

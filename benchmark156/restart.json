@@ -1,0 +1,33 @@
+{
+  "actions": 24,
+  "after": 9530,
+  "before": 9134,
+  "bots": 40,
+  "disk": {
+    "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+    "clock": 9530,
+    "saved": "3677f29655810709779ad290709960ec8176e3ccff0945932baab6ce76654a1f",
+    "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+    "table": true
+  },
+  "parallelSteps": 100,
+  "parent": "58baa9a1a8a3546f0f94f4e73c1fb1a4f2a88897afa387d89c40b86c55439103",
+  "reopened": {
+    "frames": "acf94c9d1e7ba980591ab06df7146f99509459941156642e4e9d10285525b96c",
+    "log": "6889b000906c83d6cc26550bc94633000577117da51d186bda1054026971904b",
+    "mods": 292,
+    "world": "e4079d406ad2ef7c9ab3276bcb516575ee32a5676a7d17fa9a59de64b548157f"
+  },
+  "samples": "08bdcde8586050bba24f3f01698234b6ed1188261a05a02d33b471a4fb8e2f50",
+  "serialSteps": 32,
+  "shadow": {
+    "duplicate": 0,
+    "early": 2,
+    "merges": 1,
+    "pending": 0,
+    "replayed": 4,
+    "splits": 1
+  },
+  "ships": 2,
+  "unchangedMills": 4224
+}
