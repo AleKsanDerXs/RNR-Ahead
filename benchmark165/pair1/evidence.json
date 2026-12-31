@@ -1,0 +1,464 @@
+{
+  "control": {
+    "after": 734,
+    "arrivals": 8,
+    "arrivalsDetail": [
+      {
+        "duration": 1.398213,
+        "ready": true,
+        "step": 132
+      },
+      {
+        "duration": 1.255857,
+        "ready": true,
+        "step": 144
+      },
+      {
+        "duration": 1.012422,
+        "ready": true,
+        "step": 156
+      },
+      {
+        "duration": 1.143688,
+        "ready": true,
+        "step": 168
+      },
+      {
+        "duration": 1.329874,
+        "ready": true,
+        "step": 180
+      },
+      {
+        "duration": 1.329234,
+        "ready": true,
+        "step": 192
+      },
+      {
+        "duration": 1.268621,
+        "ready": true,
+        "step": 204
+      },
+      {
+        "duration": 1.271777,
+        "ready": true,
+        "step": 216
+      }
+    ],
+    "before": 206,
+    "blocked": 0,
+    "chunkDelta": 3020,
+    "clock": 9126,
+    "closed": "47a8010e4f3f5989e3f1774b5d8bd39a70c4a96f22dadd1939d34c366d66a5d1",
+    "confirmed": 24,
+    "crossings": 8,
+    "early": 0,
+    "earlyMerges": 2,
+    "earlySplits": 3,
+    "endOutput": 447744,
+    "flags": "19483817024804ee63f5bba09069bda201b682a4bd7593a2ec4841cef80bb457",
+    "inputAt100": 185856,
+    "leverCount": 6,
+    "longestShared": 579,
+    "manifest": "1b7d5b36c4f3886e916e64375514356a0c8f6a933758718d6e6bd9d0b70de9b4",
+    "maxTicks": 2,
+    "merges": 2,
+    "millStateAt100": "13b0ce2ceea08b951cfd8655de541998dc9a591cca37041d1864e0eb1518eb74",
+    "mills": 4224,
+    "mods": 292,
+    "moves": 8,
+    "outputAt100": 168960,
+    "overflows": 0,
+    "pending": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "playerState": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+    "players": 40,
+    "poses": 6076,
+    "probe": "dcc918a1b1e0c0c7acc648a352a5421b2e6ce644cf2bd02ea6a04bf4a1aebfe4",
+    "queued": 0,
+    "rail": {
+      "applied": 156,
+      "cancelled": 0,
+      "expired": 0,
+      "lost": 0,
+      "pending": 0,
+      "queued": 3,
+      "ready": 3,
+      "stale": 0,
+      "submitted": 156
+    },
+    "readinessChecks": 65,
+    "readyAt": 286,
+    "recipes": "941bb32cd01f3f80a053928f4d67ae885bce14729859332be5542dfe2c0cd002",
+    "recording": "54aee5d7024d9e60e51ddccb9ba463f6f9de89fe1763ab243d2609ecc31b8e7b",
+    "rejections": 0,
+    "remote": [
+      0,
+      1520,
+      0,
+      1520,
+      1520,
+      1520
+    ],
+    "replayed": 0,
+    "returns": 8,
+    "revisions": 103,
+    "samples": "e526247e749dfcad4e2a96cc05cfdccf6277ae22c887abc0c223b0c72433ff3b",
+    "sharedTicks": 579,
+    "shipChanges": 16,
+    "shipDeferred": 0,
+    "ships": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+    "skips": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "splits": 3,
+    "steps": [
+      1520,
+      1520,
+      1520,
+      1520,
+      1520,
+      1520
+    ],
+    "stopped": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "table": true,
+    "tails": {
+      "completed": 0,
+      "fallback": 0,
+      "faults": 0,
+      "rejected": 0,
+      "slots": 0,
+      "submitted": 0
+    },
+    "unavailable": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wall": [
+      {
+        "elapsed": 105,
+        "stack": [
+          "Unsafe.park",
+          "LockSupport.parkNanos",
+          "RegionTickState.awaitIdle",
+          "LevelRegionIndex.mixinextras$bridge$awaitIdle$143",
+          "LevelRegionIndex.wrapOperation$fnb000$rnrregions$ahead$localLease",
+          "LevelRegionIndex.leaseCell",
+          "LevelRegionIndex.leaseChunk",
+          "Level.handler$fff000$tessellate$workerBlockEntityRead",
+          "Level.getBlockEntity",
+          "WeaponNetworkRuntime.lambda$pruneStaleInputs$9",
+          "Collection.removeIf",
+          "WeaponNetworkRuntime.pruneStaleInputs",
+          "WeaponNetworkRuntime.reconcile",
+          "WeaponGroupCoordinator.onLevelTick",
+          "EventBus.post",
+          "EventBus.post",
+          "EventHooks.fireLevelTickPost",
+          "MinecraftServer.tickChildren",
+          "DedicatedServer.tickChildren",
+          "MinecraftServer.tickServer$mixinextras$wrapped$326",
+          "MinecraftServer.mixinextras$bridge$tickServer$mixinextras$wrapped$326$327",
+          "MinecraftServer.wrapMethod$bga000$regionstudy$ahead$frame",
+          "MinecraftServer.tickServer",
+          "MinecraftServer.runServer",
+          "MinecraftServer.lambda$spin$2",
+          "Thread.run"
+        ],
+        "step": 0
+      },
+      {
+        "elapsed": 120,
+        "stack": [
+          "Connection.tick",
+          "ServerConnectionListener.tick",
+          "MinecraftServer.tickChildren",
+          "DedicatedServer.tickChildren",
+          "MinecraftServer.tickServer$mixinextras$wrapped$326",
+          "MinecraftServer.mixinextras$bridge$tickServer$mixinextras$wrapped$326$327",
+          "MinecraftServer.wrapMethod$bga000$regionstudy$ahead$frame",
+          "MinecraftServer.tickServer",
+          "MinecraftServer.runServer",
+          "MinecraftServer.lambda$spin$2",
+          "Thread.run"
+        ],
+        "step": 0
+      }
+    ],
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  },
+  "regions": {
+    "after": 734,
+    "arrivals": 8,
+    "arrivalsDetail": [
+      {
+        "duration": 1.171869,
+        "ready": true,
+        "step": 132
+      },
+      {
+        "duration": 1.039082,
+        "ready": true,
+        "step": 144
+      },
+      {
+        "duration": 0.754479,
+        "ready": true,
+        "step": 156
+      },
+      {
+        "duration": 1.059629,
+        "ready": true,
+        "step": 168
+      },
+      {
+        "duration": 1.942198,
+        "ready": true,
+        "step": 180
+      },
+      {
+        "duration": 0.893188,
+        "ready": true,
+        "step": 192
+      },
+      {
+        "duration": 1.213828,
+        "ready": true,
+        "step": 204
+      },
+      {
+        "duration": 1.362295,
+        "ready": true,
+        "step": 216
+      }
+    ],
+    "before": 208,
+    "blocked": 0,
+    "chunkDelta": 3020,
+    "clock": 9124,
+    "closed": "83d256f53329c5254dc22bff10495e4d3a8d10c2dfde41409963f39837462442",
+    "confirmed": 24,
+    "crossings": 8,
+    "early": 0,
+    "earlyMerges": 2,
+    "earlySplits": 3,
+    "endOutput": 447744,
+    "flags": "298ff57922d1d3c8feaef32ea8c97df148e2eb45709a8f1883de8cdd531b17ae",
+    "inputAt100": 185856,
+    "leverCount": 6,
+    "longestShared": 577,
+    "manifest": "1b7d5b36c4f3886e916e64375514356a0c8f6a933758718d6e6bd9d0b70de9b4",
+    "maxTicks": 2,
+    "merges": 2,
+    "millStateAt100": "13b0ce2ceea08b951cfd8655de541998dc9a591cca37041d1864e0eb1518eb74",
+    "mills": 4224,
+    "mods": 292,
+    "moves": 8,
+    "outputAt100": 168960,
+    "overflows": 0,
+    "pending": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "playerState": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+    "players": 40,
+    "poses": 6076,
+    "probe": "dcc918a1b1e0c0c7acc648a352a5421b2e6ce644cf2bd02ea6a04bf4a1aebfe4",
+    "queued": 0,
+    "queues": {
+      "advanced": 44,
+      "changes": 15,
+      "direct": 0,
+      "edits": 9,
+      "eligible": 2361,
+      "geometry": 0,
+      "held": 0,
+      "invalidated": 15,
+      "movement": 0,
+      "partial": 0,
+      "protected": 0,
+      "resets": 0,
+      "retained": 199,
+      "roster": 6,
+      "sampled": 677,
+      "stale": 0,
+      "transfers": 2361
+    },
+    "rail": {
+      "applied": 157,
+      "cancelled": 0,
+      "expired": 0,
+      "lost": 0,
+      "pending": 0,
+      "queued": 5,
+      "ready": 5,
+      "stale": 0,
+      "submitted": 157
+    },
+    "readinessChecks": 63,
+    "readyAt": 284,
+    "recipes": "3f2ae2b1a62527e25327d48448a707d484c42dc17ade0effc23b43db40bf4cb9",
+    "recording": "044e4f37a87c40741ac6d54b85850d7c25223745086ba50e028cd4a27c5df4b0",
+    "rejections": 0,
+    "remote": [
+      1319,
+      1520,
+      1043,
+      1520,
+      1520,
+      1520
+    ],
+    "replayed": 0,
+    "returns": 8,
+    "revisions": 107,
+    "samples": "08f0e7630ceb2c14a8263e2bd4a194ce68d5e6a784951c2f551d7cf9ccd1dfcd",
+    "sharedTicks": 577,
+    "shipChanges": 16,
+    "shipDeferred": 0,
+    "ships": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+    "skips": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "splits": 3,
+    "steps": [
+      1520,
+      1520,
+      1520,
+      1520,
+      1520,
+      1520
+    ],
+    "stopped": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "table": true,
+    "tails": {
+      "completed": 2361,
+      "fallback": 0,
+      "faults": 0,
+      "rejected": 0,
+      "slots": 12800880,
+      "submitted": 2361
+    },
+    "unavailable": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wall": [
+      {
+        "elapsed": 105,
+        "stack": [
+          "Object.wait0",
+          "Object.wait",
+          "Object.wait",
+          "RegionWorkers$TaskTracker.awaitIdle",
+          "RegionWorkers.awaitIdle",
+          "DeferredMainThreadWork.drain",
+          "ServerLevel.handler$fgc000$tessellate$replayDeferredCallbacks",
+          "ServerLevel.tick",
+          "MinecraftServer.tickChildren",
+          "DedicatedServer.tickChildren",
+          "MinecraftServer.tickServer$mixinextras$wrapped$326",
+          "MinecraftServer.mixinextras$bridge$tickServer$mixinextras$wrapped$326$327",
+          "MinecraftServer.wrapMethod$bga000$regionstudy$ahead$frame",
+          "MinecraftServer.tickServer",
+          "MinecraftServer.runServer",
+          "MinecraftServer.lambda$spin$2",
+          "Thread.run"
+        ],
+        "step": 0
+      },
+      {
+        "elapsed": 120,
+        "stack": [
+          "ChannelOutboundBuffer.addFlush",
+          "AbstractChannel$AbstractUnsafe.flush",
+          "EmbeddedChannel$EmbeddedUnsafe$1.flush",
+          "DefaultChannelPipeline$HeadContext.flush",
+          "AbstractChannelHandlerContext.invokeFlush0",
+          "AbstractChannelHandlerContext.invokeFlush",
+          "AbstractChannelHandlerContext.flush",
+          "DefaultChannelPipeline.flush",
+          "AbstractChannel.flush",
+          "Pilot$BotChannel.flush",
+          "Connection.tick",
+          "ServerConnectionListener.tick",
+          "MinecraftServer.tickChildren",
+          "DedicatedServer.tickChildren",
+          "MinecraftServer.tickServer$mixinextras$wrapped$326",
+          "MinecraftServer.mixinextras$bridge$tickServer$mixinextras$wrapped$326$327",
+          "MinecraftServer.wrapMethod$bga000$regionstudy$ahead$frame",
+          "MinecraftServer.tickServer",
+          "MinecraftServer.runServer",
+          "MinecraftServer.lambda$spin$2",
+          "Thread.run"
+        ],
+        "step": 0
+      }
+    ],
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  }
+}
