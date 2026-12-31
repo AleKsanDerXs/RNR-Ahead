@@ -172,7 +172,7 @@ public final class Controller {
         }
     }
 
-    static boolean draining(){return draining;}
+    public static boolean draining(){return draining;}
     static boolean regional(){return running || transition;}
     public static boolean running(){return running;}
     public static boolean islandTrial(){return ISLANDS && running;}
@@ -262,6 +262,7 @@ public final class Controller {
             if(!transition){
                 if(TickerSwap.ENABLED && !TickerSwap.checkStopped())
                     LOG.error("[RNR regions] registration replay fault, restart blocked in this session. {}",TickerSwap.status());
+                TrackHandoff.clear();
                 BackpackLoads.flush();
                 ShipState.replay(server);
             }
@@ -332,6 +333,7 @@ public final class Controller {
         if(ShipState.pending())rosterChange(event.getServer(),"Simulated assembly");
         try{boundary(event.getServer());}
         catch(RuntimeException | Error failure){admission.stop();throw failure;}
+        TrackHandoff.tick();
         SpawnWarmup.tick();
         BackpackLoads.tick();
         insideTick=true;

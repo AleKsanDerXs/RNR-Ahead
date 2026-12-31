@@ -1,0 +1,36 @@
+{
+  "actions": 24,
+  "after": 9524,
+  "before": 9112,
+  "bots": 40,
+  "disk": {
+    "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+    "clock": 9524,
+    "saved": "62c8854f4249229ff20b5103a612d97d2375bdefc07f09dcf1ea2403652e8821",
+    "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+    "table": true
+  },
+  "fixture": "678f41af45682a2d9609ce367a305774e96494f1871f13a4db0f95065bb79d6f",
+  "liveDuplicate": 1,
+  "output100": 460416,
+  "parallelSteps": 100,
+  "parent": "11e54411fed9eb8a283bb1f93690ace1c536b3ab21a80b3d68d66c6b3289764d",
+  "reopened": {
+    "frames": "15ec5c9320045249c2acace88c5d37d933c0fc25e2ad26f5687208e31d2c48bf",
+    "log": "2ca9e0fc6c35f2f179e1aaad746ebb7775dea06218525ac44e668cc20f9fe2b6",
+    "mods": 292,
+    "world": "cd82fb55e26902de5ac51ed62b11e006aba625806aaa1817487fcca84d2fc08b"
+  },
+  "samples": "cd5a4883391e48fdc916f52fb1bce80ca9a076d4db1d3763d6700baba9fbfb8e",
+  "serialSteps": 32,
+  "shadow": {
+    "duplicate": 0,
+    "early": 1,
+    "merges": 1,
+    "pending": 0,
+    "replayed": 6,
+    "splits": 1
+  },
+  "ships": 2,
+  "unchangedMills": 4224
+}

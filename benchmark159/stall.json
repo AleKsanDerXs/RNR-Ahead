@@ -1,0 +1,53 @@
+{
+  "regions": {
+    "firstTraveler": {
+      "mainCpuMs": 26.001787,
+      "mspt": 26.603073,
+      "preMs": 1.466243,
+      "step": 132
+    },
+    "longFrameSamples": [],
+    "slowestCommon": {
+      "mainCpuMs": 54.954692,
+      "mspt": 644.172332,
+      "preMs": 603.754316,
+      "step": 144
+    }
+  },
+  "skein": {
+    "firstTraveler": {
+      "mainCpuMs": 73.381253,
+      "mspt": 1385.386349,
+      "preMs": 1.428406,
+      "step": 132
+    },
+    "longFrameSamples": [
+      [
+        "Unsafe.park",
+        "LockSupport.parkNanos",
+        "BlockableEventLoop.waitForTasks",
+        "BlockableEventLoop.managedBlock",
+        "ServerChunkCache$MainThreadExecutor.managedBlock",
+        "ServerChunkCache.getChunk$mixinextras$wrapped$137",
+        "ServerChunkCache.rnr88$guardChunkFetch",
+        "ServerChunkCache.getChunk",
+        "Level.redirect$cna000$be_tick_sleep$rnr$readFull",
+        "Level.getChunk",
+        "LevelReader.getChunk",
+        "Level.getChunk",
+        "Level.getBlockState",
+        "TrackBlockEntity.manageFakeTracksAlong",
+        "TrackBlockEntity.lazyTick",
+        "SmartBlockEntity.initialize",
+        "TrackBlockEntity.initialize",
+        "SmartBlockEntity.tick"
+      ]
+    ],
+    "slowestCommon": {
+      "mainCpuMs": 73.381253,
+      "mspt": 1385.386349,
+      "preMs": 1.428406,
+      "step": 132
+    }
+  }
+}

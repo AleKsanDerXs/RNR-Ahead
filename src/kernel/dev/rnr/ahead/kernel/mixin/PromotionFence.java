@@ -2,8 +2,6 @@ package dev.rnr.ahead.kernel.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import dev.rnr.ahead.kernel.Controller;
 import dev.rnr.ahead.kernel.PromotionQueue;
 import java.util.List;
@@ -12,59 +10,78 @@ import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.texboobcat.tessellate.region.LevelRegionIndex;
 
 @Mixin(value=LevelRegionIndex.class, remap=false)
 abstract class PromotionFence implements PromotionQueue.Owner {
-    @Shadow private void blockTopologyAround(long key) { throw new AssertionError(); }
+
     @Unique private final PromotionQueue ahead$queue = new PromotionQueue();
-    @Unique private final LongConsumer ahead$publish = this::blockTopologyAround;
+    @Unique private final LongConsumer ahead$publish =
+        key -> ((LevelRegionIndex)(Object)this).onChunkStatusChange(key, true);
     public PromotionQueue ahead$promotions() { return ahead$queue; }
+
+    @Unique private void ahead$close(boolean early) {
+        if (ahead$queue.active()) ahead$queue.close(ahead$publish, early);
+    }
+
+    // A level may skip dispatch entirely. Publish before the next topology update in that case.
+    @Inject(method="tick", at=@At("HEAD"), require=1, allow=1)
+    private void ahead$previous(CallbackInfo ci) {
+        ahead$close(true);
+    }
+
+    // The owners are fixed for this pass. Keep both the chunk set and the invalidation
+    // together until claims finish. Minecraft itself still changes status immediately.
+    @Inject(method="tick", at=@At(value="INVOKE", shift=At.Shift.AFTER,
+        target="Lorg/texboobcat/tessellate/region/LevelRegionIndex;applyPendingTopology()V"),
+        require=1, allow=1)
+    private void ahead$freeze(CallbackInfo ci) {
+        var index = (LevelRegionIndex)(Object)this;
+        if (PromotionQueue.ENABLED && Controller.running() && !Controller.draining()
+                && org.texboobcat.tessellate.Config.asyncRegionLoops && index.usesFullRegionTick()
+                && index.level().getServer().isSameThread() && !index.regionizer().hasPendingChanges())
+            ahead$queue.begin();
+    }
+
+    @Inject(method="onChunkStatusChange", at=@At("HEAD"), cancellable=true, require=1, allow=1)
+    private void ahead$notify(long key, boolean entering, CallbackInfo ci) {
+        if (!ahead$queue.active()) return;
+        var index = (LevelRegionIndex)(Object)this;
+        if (!index.level().getServer().isSameThread())
+            throw new IllegalStateException("chunk status outside server thread");
+        if (entering && Controller.running() && !Controller.draining() && ahead$queue.offer(key)) {
+            ci.cancel();
+            return;
+        }
+        // A demotion must see preceding additions before it leases the chunk.
+        ahead$close(true);
+    }
 
     @WrapMethod(method="tickFullRegionsAsync")
     private void ahead$capture(List<?> regions, List<?> drains, Map<?,?> tickers, Consumer<Entity> consumer,
             boolean entities, LevelRegionIndex.RegionalLevelAccess access, LevelRegionIndex.RegionalChunkWork work,
             Runnable events, Operation<Void> original) {
-        var index = (LevelRegionIndex)(Object)this;
-        boolean enabled = PromotionQueue.ENABLED && Controller.running() && index.level().getServer().isSameThread();
-        if (enabled) ahead$queue.begin();
         try {
             original.call(regions, drains, tickers, consumer, entities, access, work, events);
         } finally {
-            if (enabled && ahead$queue.active()) ahead$queue.close(ahead$publish, true);
+            ahead$close(true);
         }
-    }
-
-    // Only postpone the invalidation for an addition inside an already owned section.
-    // Tessellate still mutates tickingChunks and chunksBySection in the original call.
-    @WrapOperation(method="onChunkStatusChange", at=@At(value="INVOKE",
-        target="Lorg/texboobcat/tessellate/region/LevelRegionIndex;blockTopologyAround(J)V"), require=2, allow=2)
-    private void ahead$notify(LevelRegionIndex index, long key, Operation<Void> original,
-            @Local(argsOnly=true) boolean entering) {
-        if (ahead$queue.active() && index.level().getServer().isSameThread()) {
-            var grid = index.regionizer();
-            var owner = entering ? grid.regionForChunkLong(key) : null;
-            if (owner != null && !grid.hasPendingChanges() && index.regionIdle(owner.id())
-                    && ahead$queue.offer(key)) return;
-            ahead$queue.close(ahead$publish, true);
-        }
-        original.call(index, key);
     }
 
     @Inject(method="claimRegions", at=@At("HEAD"), require=1, allow=1)
     private void ahead$validate(CallbackInfoReturnable<?> ci) {
         var index = (LevelRegionIndex)(Object)this;
-        if (ahead$queue.active() && (!Controller.running() || index.regionizer().hasPendingChanges()))
-            ahead$queue.close(ahead$publish, true);
+        if (ahead$queue.active() && (!Controller.running() || Controller.draining()
+                || index.regionizer().hasPendingChanges())) ahead$close(true);
     }
 
     @Inject(method="claimRegions", at=@At("RETURN"), require=1, allow=1)
     private void ahead$flush(CallbackInfoReturnable<?> ci) {
-        if (ahead$queue.active()) ahead$queue.close(ahead$publish, false);
+        ahead$close(false);
     }
 }
