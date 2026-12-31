@@ -1,0 +1,475 @@
+{
+  "acceptedActions": 378,
+  "bots": 40,
+  "legs": 72,
+  "mills": 4224,
+  "order": [
+    "regions",
+    "control"
+  ],
+  "proofs": {
+    "control": {
+      "chunks": 3954,
+      "commonConfig": "25228229adf75ef66b27cc2c18e61d70932b9fe228d3bcf2d000daaa52e62228",
+      "console": "929094dacce25856613935e50d6fd1569e8bd0d8d54b260b78c75a0af1f29d78",
+      "entityBroadcastPercent": 60,
+      "files": {
+        "crowd-actions.csv": "4f230a7a996c556850017a47b69e08741ac1e549d008cb0b9fe06e41d2604c8f",
+        "crowd-clocks.csv": "c1c21a4deecbf065fc72a2ccc466fc6a3d1441e06132b8bc0cc1fa7c3a9ee19d",
+        "frames.csv": "deca2d9297357b114c95b9ef6a7a8eb386b95bf71f94cbc1fb1e432c8d4d2b6b",
+        "saved.json": "f5d7d039dde7777e2b42f880228ecd56426849d08e307558c8a3884e1cf53f57",
+        "ship.json": "1f507f9fe74d6438644736e26e52d35a527de313c582d43e0ea2c94e3c8122c2",
+        "sustain.csv": "b7fc8d9b25a77083b7ddc8317a60ea3b6b53205bdd1d860416639e1663ed5698",
+        "tail.csv": "1b87b5e902e32dc2dfae1512783e83d1d4180c3be96f932457e4fac72f9c0109",
+        "windows.csv": "d35553b7b8460774fe19cb0857c5eb7bcb096142881372bd0ba7fda905914403"
+      },
+      "groups": 20,
+      "guard": "434dc8b697262581fc52e2292f500e58bdb55c1e3965fa3917e1277bd82bdabc",
+      "inputs": "f597494fb4ea966a528841f5cb777b2faa87cbfa56d3eb9c791aa3258ba8f2ef",
+      "links": 69,
+      "mods": 293,
+      "players": 40,
+      "population": {
+        "added": 2421,
+        "added_create": 1726,
+        "all": 28779,
+        "all_create": 19063,
+        "home5": 18994,
+        "home5_create": 14264,
+        "home7": 22603,
+        "home7_create": 16403
+      },
+      "ready": [
+        1014,
+        336
+      ],
+      "regions": null,
+      "simulation": 6,
+      "study": "89758da222e44d465efd3841ba52e1b65a953b3452134f7ecbdf6e8b89bf8813",
+      "view": 10,
+      "world": "aa77749e57a54e6c4a232ff4c6177ecf922dd9361a8a288917e1c099801c8521"
+    },
+    "regions": {
+      "chunks": 3954,
+      "commonConfig": "25228229adf75ef66b27cc2c18e61d70932b9fe228d3bcf2d000daaa52e62228",
+      "console": "044e001ea9f2a0d462c692b7d39da95d1977dd9fabf1edb1ee94cb6859aef44f",
+      "entityBroadcastPercent": 60,
+      "files": {
+        "crowd-actions.csv": "2791505b35ef2153bfe983fe59a3ad603c5a126da50296fbfc54b656db9f6824",
+        "crowd-clocks.csv": "1e40873443f8eb092effa840fd47ba5d75e91dc58ba3b5d480bfc2c176ad90c6",
+        "frames.csv": "e6ebddfa6b762eeedd8e64cafcfb223058c86f0e3d081823e84886d8764133f0",
+        "saved.json": "f5d7d039dde7777e2b42f880228ecd56426849d08e307558c8a3884e1cf53f57",
+        "ship.json": "1f507f9fe74d6438644736e26e52d35a527de313c582d43e0ea2c94e3c8122c2",
+        "sustain.csv": "b7fc8d9b25a77083b7ddc8317a60ea3b6b53205bdd1d860416639e1663ed5698",
+        "tail.csv": "87fa7901cd6f7d1c60fc74acbb2700c6bf749279caafe16841351eaa67faf5fb",
+        "windows.csv": "57ec4f6816e56df41b8dd968920a58ffd79403bd280558d3e0ed3dd1e9010b2c"
+      },
+      "groups": 20,
+      "guard": "434dc8b697262581fc52e2292f500e58bdb55c1e3965fa3917e1277bd82bdabc",
+      "inputs": "5af2cc30411b56d118a2a8e36502c0d7f7d257dbdee5cf698934f544f4af1370",
+      "links": 69,
+      "mods": 292,
+      "players": 40,
+      "population": {
+        "added": 2421,
+        "added_create": 1726,
+        "all": 28779,
+        "all_create": 19063,
+        "home5": 18994,
+        "home5_create": 14264,
+        "home7": 22603,
+        "home7_create": 16403
+      },
+      "ready": [
+        1014,
+        336
+      ],
+      "regions": "066f17f2c8e8302a7c5aa7ecd782a991eb8cd46cca67900add7a597c7bf252d2",
+      "simulation": 6,
+      "study": "c785a8d6a11022fd0b43991ee2655fcb285ea1729276357f45d7e529314129c1",
+      "view": 10,
+      "world": "aa77749e57a54e6c4a232ff4c6177ecf922dd9361a8a288917e1c099801c8521"
+    }
+  },
+  "results": {
+    "changePercent": {
+      "plain": {
+        "cpu": -53.444,
+        "mspt": -20.606,
+        "p99": -8.111,
+        "process": 16.952
+      },
+      "route": {
+        "cpu": -40.742,
+        "mspt": -20.039,
+        "p99": -7.106,
+        "process": 23.646
+      },
+      "sailing": {
+        "cpu": -30.592,
+        "mspt": -19.589,
+        "p99": -5.828,
+        "process": 33.095
+      },
+      "whole": {
+        "cpu": -38.604,
+        "mspt": -18.025,
+        "p99": -5.311,
+        "process": 24.917
+      }
+    },
+    "control": {
+      "common": {
+        "following": [
+          57,
+          14
+        ],
+        "over100": 1,
+        "over200": 0,
+        "preceding": [
+          57,
+          13
+        ],
+        "worst": 175.335427
+      },
+      "gaps": 6425,
+      "overlaps": 0,
+      "simultaneous": {
+        "100": 1,
+        "50": 14,
+        "75": 14
+      },
+      "sites": [
+        {
+          "above60": 260,
+          "hz": 20.00012334432489,
+          "minimum": 17,
+          "p99": 65.996599,
+          "worst": 176.150378
+        },
+        {
+          "above60": 266,
+          "hz": 20.000146119542244,
+          "minimum": 17,
+          "p99": 65.678529,
+          "worst": 176.568157
+        },
+        {
+          "above60": 266,
+          "hz": 20.00016309468407,
+          "minimum": 17,
+          "p99": 65.341764,
+          "worst": 177.009201
+        },
+        {
+          "above60": 267,
+          "hz": 20.000179577145456,
+          "minimum": 17,
+          "p99": 65.117843,
+          "worst": 177.46976
+        },
+        {
+          "above60": 267,
+          "hz": 20.000197346320803,
+          "minimum": 17,
+          "p99": 64.998676,
+          "worst": 177.954484
+        },
+        {
+          "above60": 265,
+          "hz": 20.000218910411625,
+          "minimum": 17,
+          "p99": 64.944039,
+          "worst": 178.395978
+        }
+      ],
+      "stalled": 14,
+      "stats": {
+        "ackMax": 89.71,
+        "ackP99": 89.69,
+        "cycles": [
+          {
+            "above50": 17,
+            "cpu": 28.5093,
+            "mspt": 28.6285,
+            "n": 920,
+            "p99": 56.1649,
+            "process": 98.9022,
+            "worst": 70.1349
+          },
+          {
+            "above50": 8,
+            "cpu": 25.3719,
+            "mspt": 25.4463,
+            "n": 920,
+            "p99": 49.5336,
+            "process": 42.3696,
+            "worst": 70.6126
+          },
+          {
+            "above50": 4,
+            "cpu": 24.8188,
+            "mspt": 24.8669,
+            "n": 920,
+            "p99": 44.5522,
+            "process": 32.1087,
+            "worst": 59.6808
+          },
+          {
+            "above50": 4,
+            "cpu": 25.3471,
+            "mspt": 25.6061,
+            "n": 918,
+            "p99": 45.3156,
+            "process": 31.2527,
+            "worst": 52.6508
+          },
+          {
+            "above50": 3,
+            "cpu": 24.767,
+            "mspt": 25.0083,
+            "n": 918,
+            "p99": 46.0712,
+            "process": 31.5686,
+            "worst": 61.0765
+          },
+          {
+            "above50": 2,
+            "cpu": 24.1231,
+            "mspt": 24.4015,
+            "n": 918,
+            "p99": 44.9209,
+            "process": 28.6057,
+            "worst": 175.3524
+          },
+          {
+            "above50": 4,
+            "cpu": 24.4591,
+            "mspt": 24.7338,
+            "n": 918,
+            "p99": 45.4534,
+            "process": 31.6776,
+            "worst": 63.918
+          }
+        ],
+        "dye": 1182720,
+        "plain": {
+          "above50": 29,
+          "cpu": 26.2333,
+          "mspt": 26.3139,
+          "n": 2760,
+          "p99": 50.2433,
+          "process": 57.7935,
+          "worst": 70.6126
+        },
+        "route": {
+          "above50": 42,
+          "cpu": 25.3432,
+          "mspt": 25.5281,
+          "n": 6432,
+          "p99": 47.5695,
+          "process": 42.3694,
+          "worst": 175.3524
+        },
+        "sailing": {
+          "above50": 13,
+          "cpu": 24.6741,
+          "mspt": 24.9374,
+          "n": 3672,
+          "p99": 45.3781,
+          "process": 30.7761,
+          "worst": 175.3524
+        },
+        "whole": {
+          "above50": 45,
+          "cpu": 25.3323,
+          "mspt": 25.583,
+          "n": 6818,
+          "p99": 47.5695,
+          "process": 44.095,
+          "worst": 849.586
+        }
+      },
+      "workerSteps": 0
+    },
+    "regions": {
+      "common": {
+        "following": [
+          56,
+          17
+        ],
+        "over100": 1,
+        "over200": 0,
+        "preceding": [
+          56,
+          16
+        ],
+        "worst": 184.33306
+      },
+      "gaps": 6425,
+      "overlaps": 0,
+      "simultaneous": {
+        "100": 1,
+        "50": 18,
+        "75": 12
+      },
+      "sites": [
+        {
+          "above60": 128,
+          "hz": 20.00230202462409,
+          "minimum": 17,
+          "p99": 63.348405,
+          "worst": 194.952344
+        },
+        {
+          "above60": 126,
+          "hz": 20.001995148863234,
+          "minimum": 17,
+          "p99": 63.238655,
+          "worst": 194.603542
+        },
+        {
+          "above60": 120,
+          "hz": 20.00225233567671,
+          "minimum": 17,
+          "p99": 63.31673,
+          "worst": 194.905918
+        },
+        {
+          "above60": 136,
+          "hz": 20.001952590923242,
+          "minimum": 17,
+          "p99": 63.678041,
+          "worst": 195.047242
+        },
+        {
+          "above60": 145,
+          "hz": 20.00244401236652,
+          "minimum": 17,
+          "p99": 64.202961,
+          "worst": 195.061058
+        },
+        {
+          "above60": 119,
+          "hz": 20.001867642092346,
+          "minimum": 17,
+          "p99": 62.988374,
+          "worst": 194.371369
+        }
+      ],
+      "stalled": 18,
+      "stats": {
+        "ackMax": 86.03,
+        "ackP99": 86.02,
+        "cycles": [
+          {
+            "above50": 11,
+            "cpu": 13.6692,
+            "mspt": 23.0624,
+            "n": 920,
+            "p99": 52.1534,
+            "process": 107.2174,
+            "worst": 86.6388
+          },
+          {
+            "above50": 6,
+            "cpu": 11.6088,
+            "mspt": 19.9609,
+            "n": 920,
+            "p99": 46.047,
+            "process": 52.1087,
+            "worst": 57.6185
+          },
+          {
+            "above50": 2,
+            "cpu": 11.3616,
+            "mspt": 19.6515,
+            "n": 920,
+            "p99": 40.1343,
+            "process": 43.4457,
+            "worst": 59.3115
+          },
+          {
+            "above50": 1,
+            "cpu": 17.6865,
+            "mspt": 20.6326,
+            "n": 918,
+            "p99": 43.6,
+            "process": 43.7255,
+            "worst": 55.358
+          },
+          {
+            "above50": 2,
+            "cpu": 17.1406,
+            "mspt": 20.0097,
+            "n": 918,
+            "p99": 42.8768,
+            "process": 39.0741,
+            "worst": 54.3874
+          },
+          {
+            "above50": 1,
+            "cpu": 17.0355,
+            "mspt": 20.0271,
+            "n": 918,
+            "p99": 42.2982,
+            "process": 40.9259,
+            "worst": 191.74
+          },
+          {
+            "above50": 1,
+            "cpu": 16.6407,
+            "mspt": 19.5397,
+            "n": 918,
+            "p99": 41.674,
+            "process": 40.1198,
+            "worst": 56.7674
+          }
+        ],
+        "dye": 1182720,
+        "plain": {
+          "above50": 19,
+          "cpu": 12.2132,
+          "mspt": 20.8916,
+          "n": 2760,
+          "p99": 46.1681,
+          "process": 67.5906,
+          "worst": 86.6388
+        },
+        "route": {
+          "above50": 24,
+          "cpu": 15.0178,
+          "mspt": 20.4124,
+          "n": 6432,
+          "p99": 44.189,
+          "process": 52.3881,
+          "worst": 191.74
+        },
+        "sailing": {
+          "above50": 5,
+          "cpu": 17.1258,
+          "mspt": 20.0523,
+          "n": 3672,
+          "p99": 42.7335,
+          "process": 40.9613,
+          "worst": 191.74
+        },
+        "whole": {
+          "above50": 34,
+          "cpu": 15.5529,
+          "mspt": 20.9716,
+          "n": 6818,
+          "p99": 45.0431,
+          "process": 55.0821,
+          "worst": 871.3512
+        }
+      },
+      "workerSteps": 32016
+    }
+  },
+  "run": 151,
+  "ships": 2,
+  "sites": 6,
+  "syntheticBusyWaitNs": 0,
+  "workerCount": 6
+}
