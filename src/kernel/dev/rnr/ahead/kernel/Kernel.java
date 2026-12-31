@@ -21,6 +21,8 @@ public final class Kernel {
         private final AtomicBoolean running = new AtomicBoolean();
         boolean outstanding(){return running.get();}
         private long started;
+        // Coordinator-only hint. No reference to a worker task or a claim survives the tick.
+        int shipSubmittedAt=Integer.MIN_VALUE;
         private volatile long cost;
         private Epoch epoch;
         public volatile long completed;

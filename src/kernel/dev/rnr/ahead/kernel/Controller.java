@@ -405,6 +405,17 @@ public final class Controller {
 
     private void commands(RegisterCommandsEvent event){
         var root=Commands.literal("rnrregions").requires(source->source.hasPermission(4));
+        root.then(Commands.literal("prepare").then(Commands.argument("destination",
+                net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(ctx -> {
+            var source = ctx.getSource();
+            var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(ctx, "destination");
+            if (!Arrival.prepare(source.getLevel(), pos)) {
+                source.sendFailure(Component.literal("Arrival hint rejected. Check bounds, regional mode and tick budget."));
+                return 0;
+            }
+            source.sendSuccess(() -> Component.literal("Arrival hint submitted for 40 ticks."), false);
+            return 1;
+        })));
         for(String action:new String[]{"start","start-ships","follow-ships","stop","status","backpacks-on","backpacks-off","spawn-on","spawn-off","owner-spawn-on","owner-spawn-off","queues-watch","queues-on","queues-off"}){
             root.then(Commands.literal(action).executes(ctx->{
                 var server=ctx.getSource().getServer();

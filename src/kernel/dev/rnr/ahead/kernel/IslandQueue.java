@@ -12,6 +12,9 @@ public final class IslandQueue implements AutoCloseable {
     private final IdentityHashMap<Object,Boolean> local=new IdentityHashMap<>();
     private boolean executing;
     private long leases;
+    private int preferred;
+    private static long advanced;
+    public static long advanced(){return advanced;}
 
     public IslandQueue(){
         if(scope.get()!=null)throw new IllegalStateException("nested island dispatch");
@@ -22,7 +25,13 @@ public final class IslandQueue implements AutoCloseable {
     public void add(Object state,Runnable task,Consumer<Throwable> failed){
         if(scope.get()!=this || executing || state==null || local.put(state,true)!=null)
             throw new IllegalStateException("invalid local claim");
-        order.add(new Entry(state,task,failed));
+        var entry=new Entry(state,task,failed);
+        // Start likely transfers before an inline factory can occupy the coordinator.
+        // Same relative order inside each class. The tail still validates its full permit.
+        if(task instanceof IslandTail tail && tail.predictTransfer()){
+            if(preferred<order.size())advanced++;
+            order.add(preferred++,entry);
+        }else order.add(entry);
     }
 
     public static boolean owns(Object state){

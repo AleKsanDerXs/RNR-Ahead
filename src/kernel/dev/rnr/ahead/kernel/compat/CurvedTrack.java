@@ -22,11 +22,16 @@ abstract class CurvedTrack {
     @WrapOperation(method="lazyTick",at=@At(value="INVOKE",
         target="Lcom/simibubi/create/content/trains/track/TrackBlockEntity;manageFakeTracksAlong(Lcom/simibubi/create/content/trains/track/BezierConnection;Z)V"))
     private void ahead$curve(TrackBlockEntity source,BezierConnection curve,boolean remove,Operation<Void> original){
-        if(!remove && RegionWorkers.isWorkerThread() && source.getLevel() instanceof ServerLevel level){
+        if(!remove && source.getLevel() instanceof ServerLevel level &&
+                (RegionWorkers.isWorkerThread() || (TrackHandoff.ACTIVE && level.getServer().isSameThread()
+                        && dev.rnr.ahead.kernel.Controller.running() && !dev.rnr.ahead.kernel.Controller.draining()))){
             var key=curve.getKey();
             java.util.function.BooleanSupplier same=()->connections.get(key)==curve && curve.isPrimary();
             Runnable refresh=()->original.call(source,curve,false);
-            TrackHandoff.enqueue(level,source,same,()->ahead$loaded(level,source,curve,same,refresh));
+            if(RegionWorkers.isWorkerThread())
+                TrackHandoff.enqueue(level,source,same,()->ahead$loaded(level,source,curve,same,refresh));
+            else
+                ahead$loaded(level,source,curve,same,refresh);
             return;
         }
         original.call(source,curve,remove);

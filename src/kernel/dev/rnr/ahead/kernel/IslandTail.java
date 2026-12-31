@@ -17,6 +17,12 @@ import org.texboobcat.tessellate.region.RegionWorkers;
 public final class IslandTail implements Runnable, LevelRegionIndex.RegionalLevelAccess {
     public static final boolean ENABLED=IslandQueues.ENABLED || Boolean.getBoolean("rnr.regions.shipFactories");
     private static boolean enabled=ENABLED;
+    private static final boolean PREDICT=IslandQueues.PILOT && Boolean.getBoolean("rnr.regions.queueFirst");
+
+    boolean predictTransfer(){
+        return PREDICT && Controller.running() && !Controller.draining()
+                && Kernel.clock(region).shipSubmittedAt==level.getServer().getTickCount()-1;
+    }
     private static long examined,eligible,networks,planningNs;
     private static final LongAdder executionNs=new LongAdder();
 
@@ -93,7 +99,9 @@ public final class IslandTail implements Runnable, LevelRegionIndex.RegionalLeve
         if(failure==null && tickers!=null){
             submitted.increment();
             try{
+                int issued=PREDICT?level.getServer().getTickCount():0;
                 RegionWorkers.submit(this::finish,failed);
+                if(PREDICT)clock.shipSubmittedAt=issued;
                 return;
             }catch(java.util.concurrent.RejectedExecutionException busy){
                 submitted.decrement();

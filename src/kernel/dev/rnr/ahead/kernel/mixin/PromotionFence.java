@@ -20,6 +20,8 @@ import org.texboobcat.tessellate.region.LevelRegionIndex;
 @Mixin(value=LevelRegionIndex.class, remap=false)
 abstract class PromotionFence implements PromotionQueue.Owner {
 
+    @org.spongepowered.asm.mixin.Shadow @org.spongepowered.asm.mixin.Final
+    private it.unimi.dsi.fastutil.longs.LongSet tickingChunks;
     @Unique private final PromotionQueue ahead$queue = new PromotionQueue();
     @Unique private final LongConsumer ahead$publish =
         key -> ((LevelRegionIndex)(Object)this).onChunkStatusChange(key, true);
@@ -58,6 +60,9 @@ abstract class PromotionFence implements PromotionQueue.Owner {
             ci.cancel();
             return;
         }
+        // FULL and BLOCK_TICKING both arrive as false before ENTITY_TICKING.
+        // If the key has never entered the index, the original handler is a no-op.
+        if (!entering && !tickingChunks.contains(key) && !ahead$queue.contains(key)) return;
         // A demotion must see preceding additions before it leases the chunk.
         ahead$close(true);
     }

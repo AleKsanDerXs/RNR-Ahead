@@ -23,13 +23,13 @@ final class IslandQueues {
     private static boolean watch=true,move;
     private static Object generation=new Object();
     private static long sampled,blocked,ready,transfers,changes,resets,edits,movement,held;
-    private static long direct,geometry,partial,stale;
+    private static long direct,geometry,partial,stale,retained,invalidated;
     private static volatile boolean tripped;
 
     static void reset(){
         watch=true;
         move=tripped=false;
-        direct=geometry=partial=stale=0;
+        direct=geometry=partial=stale=retained=invalidated=0;
         generation=new Object();
         sampled=blocked=ready=transfers=changes=resets=edits=movement=held=0;
     }
@@ -55,7 +55,7 @@ final class IslandQueues {
                " sampled="+sampled+" protected="+blocked+" eligible="+ready+
                " transfers="+transfers+" changes="+changes+" resets="+resets+
                " edits="+edits+" roster="+(changes-edits)+" movement="+movement+" held="+held+
-               " direct="+direct+" geometry="+geometry+" partial="+partial+" stale="+stale;
+               " direct="+direct+" geometry="+geometry+" partial="+partial+" stale="+stale+" retained="+retained+" invalidated="+invalidated+" advanced="+IslandQueue.advanced();
     }
 
     static void standby(){move=false;generation=new Object();}
@@ -65,6 +65,18 @@ final class IslandQueues {
     private static final class Trace {
         final QueueWindow window=new QueueWindow();
         final long revision;
+        final long[] sections;
+        long topology;
+
+        // The global epoch also changes for a player on the far side of the world.
+        // Retain evidence only for an identical local owner and its complete footprint.
+        boolean sameOwner(Region region,LevelRegionIndex index) {
+            if (sections.length!=region.sectionCount()) return false;
+            for (long section:sections)
+                if (!region.sections().contains(section) || index.regionizer().regionForSection(section)!=region)
+                    return false;
+            return true;
+        }
         final ShipClearance mask;
         final Object[] tickers,targets;
         final BlockPos[] positions;
@@ -72,7 +84,9 @@ final class IslandQueues {
         int local;
         boolean unsafe;
 
-        Trace(int size,ShipClearance mask,long revision){
+        Trace(int size,ShipClearance mask,long revision,Region region,long topology){
+            this.sections=region.sections().toLongArray();
+            this.topology=topology;
             this.revision=revision;
             this.mask=mask;
             tickers=new Object[size];
@@ -171,17 +185,22 @@ final class IslandQueues {
             return null;
         }
         long now=index.serverTick();
-        if(generation!=config || topology!=index.topologyVersion()){
+        if(generation!=config){
             clear();
             config=generation;
-            topology=index.topologyVersion();
         }
+        topology=index.topologyVersion();
         if(tick!=now){
             tick=now;
             permits.values().removeIf(t->t.window.stale(now));
         }
         var t=permits.get(region);
         long revision=Kernel.clock(region).queueEdits.get();
+        if(t!=null && t.topology!=topology && !t.sameOwner(region,index)){
+            invalidated++;
+            permits.remove(region);
+            t=null;
+        }
         if(t!=null && !t.mask.current()){
             permits.remove(region);
             movement++;
@@ -193,10 +212,14 @@ final class IslandQueues {
             changes++;
             t=null;
         }
+        if(t!=null && t.topology!=topology){
+            retained++;
+            t.topology=topology;
+        }
         if(t==null){
             var mask=ShipClearance.capture(container,region);
             if(mask==null)return null;
-            t=new Trace(list.size(),mask,revision);
+            t=new Trace(list.size(),mask,revision,region,topology);
             if(!t.capture(list,region,index,true))return null;
             permits.put(region,t);
         }

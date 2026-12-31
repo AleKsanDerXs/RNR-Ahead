@@ -21,6 +21,11 @@ public final class PromotionQueue {
     }
 
     public boolean active() { return open; }
+    public boolean contains(long key) {
+        for (int i=0;i<size;i++) if (keys[i]==key) return true;
+        return false;
+    }
+
     public int size() { return size; }
     public long delayed() { return delayed; }
     public long replayed() { return replayed; }

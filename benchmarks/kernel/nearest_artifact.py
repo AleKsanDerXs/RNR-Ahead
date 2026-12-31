@@ -18,14 +18,14 @@ PINS={
 }
 
 
-SPLIT_JAR="rnr-nearest-0.1.0-alpha.9.jar"
-SPLIT_PINS={**PINS,"rnrregions":("0.2.0-alpha.63","6c41b5a031281cdd17e483a45e310b03dbd4d9df4541d1a8ac7a8df9c312d192")}
+SPLIT_JAR="rnr-nearest-0.1.0-alpha.14.jar"
+SPLIT_PINS={**PINS,"rnrregions":("0.2.0-alpha.68","b9e68b5f9b620f69283347bdaef0d35c652840761255f0065d3135d742d1b3b0")}
 
 
 def build(javac,cp,runtime,tess,sable,fast,folder,*,split=False):
     pins=SPLIT_PINS if split else PINS
     name_jar=SPLIT_JAR if split else JAR
-    version_mod="0.1.0-alpha.9" if split else "0.1.0-alpha.1"
+    version_mod="0.1.0-alpha.14" if split else "0.1.0-alpha.1"
     src=Path("src/nearest/java")
     sources=sorted(src.rglob("*.java"))
     assert {p.name for p in sources}=={"NearestControl.java","GroundSearch.java","GroundQuery.java"}

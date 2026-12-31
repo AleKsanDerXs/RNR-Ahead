@@ -5,7 +5,7 @@ from pathlib import Path
 TESS="e0b79277e1fdf6906f29e2fce2d2a63c9f2dfb69c345075c6086c4ad4a38e5b9"
 SABLE="2bd5723181c476101591228d8a46ee38205d236cddfcd735066bd77a156ea032"
 NS="dev.rnr.ahead.kernel"
-RUNTIME_VERSION="0.2.0-alpha.63"
+RUNTIME_VERSION="0.2.0-alpha.68"
 
 def recognized_versions(first):
     return tuple(f"0.2.0-alpha.{n}" for n in range(first,int(RUNTIME_VERSION.rsplit(".",1)[1])+1))
@@ -84,7 +84,7 @@ def build(javac,classpath,folder,tess,mods,proof,full,*,backpacks=False,delivery
         versions={"minecraft":"[1.21.1]","neoforge":"[21.1,21.2)"}.get(key) or f"[{VERSIONS[key]}]"
         metadata+=f'\n[[dependencies.rnrregions]]\nmodId="{key}"\ntype="required"\nversionRange="{versions}"\nordering="AFTER"\nside="SERVER"\n'
     metadata+='\n[[dependencies.rnrregions]]\nmodId="skein"\ntype="incompatible"\nversionRange="[0,)"\nside="SERVER"\n'
-    configs={"mixin":CORE+["FinishInline","VisibleChunks","ReplayTail","ReplayScope"],"compat":["Tunnel","CurvedTrack"]}
+    configs={"mixin":CORE+["ArrivalRequest","FinishInline","VisibleChunks","ReplayTail","ReplayScope"],"compat":["Tunnel","CurvedTrack"]}
     if full or backpacks:configs["compat"]+=["WorkerRecipes","BoundSource","RecipeTicker","SeparateTicker","ReceiverLoad","RegionalLoad","SerialLoad","RecipeBlock","BackpackRestore","BackpackSignal","BackpackSave","BackpackAutosave"]
     if full:
         configs["compat"]+=ADAPTERS+["SableVectors","SwivelIntent","PhysicsIntent","ShipGuard","ShipAllocation","ExpeditionFence","GuardFence","ArenaFence","StructureFence","PlayerEvents","ScenarioFence"]
