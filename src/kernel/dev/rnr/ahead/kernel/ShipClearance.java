@@ -9,16 +9,16 @@ import org.texboobcat.tessellate.region.RegionSectionPos;
 /** Captured under ShipIslands on the server thread. Consumers never dereference a ship. */
 final class ShipClearance {
     // Both the boundary origin and the observed poses must fit the drift box.
-    // IslandMotion bounds displacement from the origin by 3 and the rotating hull by 16.
-    static record Volume(Object id,double x,double y,double z,double drift) {
-        private static final int REACH=16+3;
+    // IslandMotion bounds displacement from the origin by 3 and the rotating hull by its reservation.
+    static record Volume(Object id,double x,double y,double z,double drift,int radius) {
         boolean separate(BoundingBox3dc box){
             double dy=Math.max(0,Math.max(y-box.maxY(),box.minY()-y)-1);
-            if(dy>REACH+1e-6)return true;
+            int reach=radius+3;
+            if(dy>reach+1e-6)return true;
             double dx=Math.max(0,Math.max(x-box.maxX(),box.minX()-x)-drift);
             double dz=Math.max(0,Math.max(z-box.maxZ(),box.minZ()-z)-drift);
             // Closed bounds and a small rounding margin keep tangencies on the server.
-            return dx*dx+dy*dy+dz*dz>REACH*REACH+1e-6;
+            return dx*dx+dy*dy+dz*dz>reach*reach+1e-6;
         }
 
         boolean covers(ServerSubLevel ship){
@@ -27,7 +27,7 @@ final class ShipClearance {
             var box=ship.boundingBox();
             return id==ship && !ship.isRemoved() && ShipIslands.coversOrigin(ship,this) &&
                    close(now.x(),now.y(),now.z()) &&
-                   close(last.x(),last.y(),last.z()) && IslandMotion.hull(now.x(),now.y(),now.z(),
+                   close(last.x(),last.y(),last.z()) && IslandMotion.hull(radius,now.x(),now.y(),now.z(),
                    box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ());
         }
 
@@ -67,7 +67,9 @@ final class ShipClearance {
         for(int i=0;i<volumes.length;i++){
             if(!(ships.get(i) instanceof ServerSubLevel ship))return null;
             var p=ship.logicalPose().position();
-            var v=new Volume(ship,p.x(),p.y(),p.z(),drift(region,p.x(),p.z()));
+            int radius=ShipIslands.reservation(ship);
+            if(radius==0)return null;
+            var v=new Volume(ship,p.x(),p.y(),p.z(),drift(region,p.x(),p.z()),radius);
             if(!v.covers(ship))return null;
             volumes[i]=v;
         }

@@ -1,0 +1,178 @@
+{
+  "ahead": {
+    "actions": 24,
+    "clock": 9129,
+    "empty": 0,
+    "frames": "898b314843d6bdba0bb42a04bffe89efc42c34509918a24cf38aeac68c82848b",
+    "gapMs": 702.381,
+    "geometry": false,
+    "inventories": 40,
+    "loader": "776afb09e841bac13bba351d475dec532beee07e641473a6bccf633cad8aad76",
+    "log": "f4ddf59acace32262efb5eb7c022c498b1ca1384259ae41a6b3b1e49cfc0cd77",
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "maxTicks": 2,
+    "mills": 4224,
+    "mods": 292,
+    "offloaded": [
+      0,
+      1520,
+      0,
+      1520,
+      1520,
+      1520,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "output": 447744,
+    "output100": 168960,
+    "proof": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 9129,
+      "saved": "e831fdbe7b6dd6461e21279573ad291f8f85fa5d31488cbb40ccac07a25602e7",
+      "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+      "table": true
+    },
+    "saved": 9129,
+    "ships": 2,
+    "source": 7288,
+    "table": true,
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  },
+  "resume": {
+    "actions": 24,
+    "clock": 10952,
+    "empty": 4224,
+    "frames": "5017f0bf042334915cac1d122d695a8d5fd09ad152a71533d65b5bace2e7a011",
+    "gapMs": 103.24,
+    "geometry": false,
+    "inventories": 40,
+    "loader": "98b0e50525299383c1ed2d50d2a7a8b6a399104ec671540df7ef6e22d218bded",
+    "log": "69aa33e94b851d84baca5c09e85e556916342112b72033e7e98c9322412798b3",
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "maxTicks": 2,
+    "mills": 4224,
+    "mods": 292,
+    "offloaded": [
+      0,
+      1520,
+      0,
+      1520,
+      1520,
+      1520,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "output": 540672,
+    "output100": 464640,
+    "proof": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 10952,
+      "saved": "b181dc2dbbb25f4d2e351cf7a9b98cd58b01a151498986387027374a96784862",
+      "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+      "table": true
+    },
+    "saved": 10952,
+    "ships": 2,
+    "source": 9129,
+    "table": true,
+    "world": "c93aa071fb04efdd6c89d7b3111c3c64ef2b2bbb9cdeea914d397dad22297c64"
+  },
+  "rollback": {
+    "actions": 0,
+    "clock": 10908,
+    "empty": 4224,
+    "frames": "c1f1f6c68523d394b3c31c7c1034e93998950be91a7921fb381b85c783f7e208",
+    "gapMs": 92.924,
+    "geometry": true,
+    "inventories": 40,
+    "loader": "b1f6a3018ab3cb0ab5cfb5c1d1c9b3ae21faa012e6bafe87e3129a2cc14d4c6b",
+    "log": "a662e384008744e4364bc1860e5c723c79444b1e7b7b2cdb71ac3b99c6bab5b2",
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "maxTicks": null,
+    "mills": 4224,
+    "mods": 294,
+    "offloaded": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "output": 540672,
+    "output100": 464640,
+    "proof": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 10908,
+      "saved": "7756714b361df34180a3ced4f51cf38b451faa367bab87ebeb45b542265cc96a",
+      "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+      "table": true
+    },
+    "saved": 10908,
+    "ships": 2,
+    "source": 9129,
+    "table": true,
+    "world": "c93aa071fb04efdd6c89d7b3111c3c64ef2b2bbb9cdeea914d397dad22297c64"
+  },
+  "skein": {
+    "actions": 0,
+    "clock": 9050,
+    "empty": 0,
+    "frames": "f0b2eccb64d397ec5da6fbcaee78476aaef836608629af7c58fc4839fb4bba4e",
+    "gapMs": 1824.375,
+    "geometry": false,
+    "inventories": 40,
+    "loader": "abb084b6f17b99d964f3d4c8b453ebdc4e56da35cc4817775c8fc91c14b6506b",
+    "log": "997f46c59816be776622ac53b27cda341f4c4d7ecd4fb9048d3e2d8cabaf21fe",
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "maxTicks": null,
+    "mills": 4224,
+    "mods": 294,
+    "offloaded": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "output": 437888,
+    "output100": 168960,
+    "proof": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 9050,
+      "saved": "34852b50b525dcb20cad47e296fe59a4c8c81fa184e521b1ada417080210d702",
+      "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+      "table": true
+    },
+    "saved": 9050,
+    "ships": 2,
+    "source": 7288,
+    "table": true,
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  }
+}

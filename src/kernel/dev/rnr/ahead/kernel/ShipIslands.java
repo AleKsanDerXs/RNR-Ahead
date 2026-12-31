@@ -30,7 +30,9 @@ public final class ShipIslands {
             this.ship=ship;
             var pos=ship.logicalPose().position();
             x=pos.x(); y=pos.y(); z=pos.z();
-            route=IslandMotion.start(storage,x,z);
+            var box=ship.boundingBox();
+            int radius=IslandMotion.reserve(x,y,z,box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ());
+            route=IslandMotion.start(new IslandBounds(0,0,storage.plotX(),storage.plotZ(),storage.side(),radius),x,z);
         }
     }
 
@@ -66,7 +68,7 @@ public final class ShipIslands {
             }
         }
         void mark(IslandBounds bounds){
-            int r=IslandBounds.BUFFER;
+            int r=bounds.buffer();
             for(int x=(int)Math.floorDiv(bounds.x()-r-1,64);x<=Math.floorDiv(bounds.x()+r,64);x++)
                 for(int z=(int)Math.floorDiv(bounds.z()-r-1,64);z<=Math.floorDiv(bounds.z()+r,64);z++)
                     sections.add(ChunkPos.asLong(x,z));
@@ -145,10 +147,16 @@ public final class ShipIslands {
     }
 
     // A legal pose can move by at most three blocks from this tick's boundary position.
+    static int reservation(ServerSubLevel ship){
+        var e=epoch;
+        var s=e==null?null:e.ships.get(ship);
+        return s==null?0:s.route.live().radius();
+    }
+
     static boolean coversOrigin(ServerSubLevel ship,ShipClearance.Volume bounds){
         var e=epoch;
         var s=e==null?null:e.ships.get(ship);
-        return s!=null && bounds.close(s.x,s.y,s.z);
+        return s!=null && s.route.live().radius()==bounds.radius() && bounds.close(s.x,s.y,s.z);
     }
 
     private static boolean valid(Session s){
@@ -160,7 +168,7 @@ public final class ShipIslands {
             && IslandMotion.step(now.x()-last.x(),now.y()-last.y(),now.z()-last.z())
             && IslandMotion.step(now.x()-s.x,now.y()-s.y,now.z()-s.z)
             && s.route.contains(now.x(),now.z(),last.x(),last.z())
-            && IslandMotion.hull(now.x(),now.y(),now.z(),box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ());
+            && IslandMotion.hull(s.route.live().radius(),now.x(),now.y(),now.z(),box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ());
     }
 
     private static boolean reject(){
@@ -232,8 +240,8 @@ public final class ShipIslands {
                 var old=s.route;
                 if(!advance(s))return false;
                 changed|=old!=s.route;
-                // A hull fits in radius 16, and the next valid pose can move at most 3.
-                floor=Math.min(floor,Math.min(s.y,s.ship.lastPose().position().y())-20);
+                // A hull fits its reservation, and the next valid pose can move at most 3.
+                floor=Math.min(floor,Math.min(s.y,s.ship.lastPose().position().y())-s.route.live().radius()-4);
                 seen++;
             }
             if(changed)domain.routing=new Routing(domain);
