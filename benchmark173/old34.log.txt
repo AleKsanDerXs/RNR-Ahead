@@ -1,0 +1,16 @@
+[transit] prepared 2 ships
+[fleet] assembled=32 total=34
+[fleet] step=0 parallel=0 paused=0 longest=0 moving=0 peak=0 samples=0 transitions=0 fast=0 jumps=0 max=0.00 minTravel=0.0 changes=0 deferred=0 poses=0 rejected=0 admissions=0
+[chair] PASS main=8 worker=0 ordinary=parallel
+[ownership] step=120 together=0 best=0 before=120 after=0 merges=0 splits=0
+[fleet] step=300 parallel=300 paused=0 longest=0 moving=32 peak=32 samples=9536 transitions=32 fast=0 jumps=0 max=0.24 minTravel=70.9 changes=132 deferred=0 poses=20400 rejected=0 admissions=0
+[transit] crossed=2 moves=2
+[ownership] step=520 together=310 best=310 before=210 after=0 merges=2 splits=0
+[fleet] step=600 parallel=600 paused=0 longest=0 moving=32 peak=32 samples=19104 transitions=96 fast=0 jumps=0 max=0.24 minTravel=142.4 changes=296 deferred=0 poses=40800 rejected=0 admissions=0
+[transit] crossed=4 moves=4
+[fleet] step=900 parallel=900 paused=0 longest=0 moving=32 peak=32 samples=28640 transitions=128 fast=0 jumps=0 max=0.24 minTravel=213.3 changes=428 deferred=0 poses=61200 rejected=0 admissions=0
+[transit] crossed=6 moves=6
+[fleet] step=1019 parallel=1019 paused=0 longest=0 moving=32 peak=32 samples=32416 transitions=160 fast=0 jumps=0 max=0.24 minTravel=241.3 changes=492 deferred=0 poses=69292 rejected=0 admissions=0
+[14:51:58] [Server thread/INFO] [de.rn.ah.ke.Controller/]: [RNR regions] finishing inline (Sable motion envelope)
+[14:51:58] [Server thread/INFO] [de.rn.ah.ke.Controller/]: [RNR regions] serial (Sable motion envelope)
+[kernel] FAIL window=0 step=1020

@@ -14,3 +14,6 @@ benchmark166/**/*.csv text eol=lf
 benchmark168/*.csv -text
 benchmark170/*.csv -text
 benchmark171/*.csv -text
+benchmark173/*.csv -text
+benchmark173/*.txt text eol=lf
+benchmark173/*.json text eol=lf

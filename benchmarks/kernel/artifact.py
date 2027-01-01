@@ -5,7 +5,7 @@ from pathlib import Path
 TESS="e0b79277e1fdf6906f29e2fce2d2a63c9f2dfb69c345075c6086c4ad4a38e5b9"
 SABLE="2bd5723181c476101591228d8a46ee38205d236cddfcd735066bd77a156ea032"
 NS="dev.rnr.ahead.kernel"
-RUNTIME_VERSION="0.2.0-alpha.70"
+RUNTIME_VERSION="0.2.0-alpha.71"
 
 def recognized_versions(first):
     return tuple(f"0.2.0-alpha.{n}" for n in range(first,int(RUNTIME_VERSION.rsplit(".",1)[1])+1))

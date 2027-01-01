@@ -37,6 +37,17 @@ final class RegionAdmission {
     }
 
     private boolean following, waitingForArena;
+    private int lastMotion, retries;
+
+    // A burst of teleports must not keep rebuilding and discarding the worker pool.
+    void motion(int now){
+        if(!following){stop();return;}
+        retries=retries==0 || Integer.compareUnsigned(now-lastMotion,80)>=0 ? 1 : Math.min(6,retries+1);
+        lastMotion=now;
+        int delay=1<<retries;
+        if(pending!=null)delay=Math.max(delay,pending.due()-now);
+        pending=new Ticket(Mode.FOLLOW,now+delay);
+    }
 
     boolean waitingForArena(){return waitingForArena;}
 
@@ -57,12 +68,14 @@ final class RegionAdmission {
 
     void request(Mode mode,int now,int delay){
         waitingForArena=false;
+        retries=0;
         following=mode==Mode.FOLLOW;
         pending=new Ticket(mode,now+delay);
     }
 
     void stop(){
         waitingForArena=false;
+        retries=0;
         following=false;
         pending=null;
     }

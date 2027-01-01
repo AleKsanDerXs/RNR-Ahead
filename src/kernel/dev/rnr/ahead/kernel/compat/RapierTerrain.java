@@ -1,5 +1,8 @@
 package dev.rnr.ahead.kernel.compat;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import dev.rnr.ahead.kernel.ShipState;
 import dev.rnr.ahead.kernel.Controller;
 import dev.rnr.ahead.kernel.RapierSections;
 import dev.rnr.ahead.kernel.ShipIslands;
@@ -16,9 +19,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(targets="dev.ryanhcode.sable.physics.impl.rapier.RapierPhysicsPipeline",remap=false)
 abstract class RapierTerrain implements RapierSections.View {
-    @Inject(method="teleport",at=@At("HEAD"),require=1,allow=1)
-    private void ahead$teleport(PhysicsPipelineBody body,Vector3dc pos,Quaterniondc rot,CallbackInfo ci){
-        if(body instanceof ServerSubLevel ship)ShipIslands.pose(ship,true);
+    @WrapMethod(method="teleport",require=1,allow=1)
+    private void ahead$teleport(PhysicsPipelineBody body,Vector3dc pos,Quaterniondc rot,Operation<Void> original){
+        if(!(body instanceof ServerSubLevel ship)){
+            original.call(body,pos,rot);
+            return;
+        }
+        ShipState.guardChange(()->{
+            ShipIslands.teleport(ship,pos,rot);
+            original.call(body,pos,rot);
+            return true;
+        });
     }
 
     @Shadow protected abstract long getSceneHandle();

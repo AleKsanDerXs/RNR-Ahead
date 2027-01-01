@@ -1,0 +1,489 @@
+{
+  "ahead34": {
+    "events": [
+      50.1,
+      26.8,
+      29.13,
+      35.94,
+      32.97,
+      23.33
+    ],
+    "evidence": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 9118,
+      "saved": "3f8a8d5ced622fbb22caf3a590ccb13d0cd713f8f87308bb43a4339114a2cea3",
+      "ship": "1239bfc708e972d8728f4e0f03cca9aed189e36d26c9aa17d5dd223ba665a99b",
+      "table": true
+    },
+    "frames": "68cdea5ac65265d89cd8ab1f35eef6f930008eeb33f289612b927ac6c72b3899",
+    "full": {
+      "cpu": 23.268,
+      "max": 641.076,
+      "mspt": 26.78,
+      "over100": 4,
+      "over50": 53,
+      "p95": 48.819,
+      "p99": 53.218,
+      "ticks": 1520
+    },
+    "inventory": 40,
+    "log": "bb090318f2585ae7157d677f3b2e400f042dacb5e01256b96b98d2db06fb04cf",
+    "mills": 4224,
+    "movement": {
+      "all": {
+        "cpu": 23.268,
+        "max": 641.076,
+        "mspt": 26.78,
+        "n": 1520,
+        "over50": 53,
+        "p95": 48.819,
+        "p99": 53.218
+      },
+      "fleet": [
+        "[fleet] step=1519 parallel=1515 paused=4 longest=2 moving=32 peak=32 samples=48336 transitions=288 fast=8 jumps=16 max=20.24 minTravel=360.2 changes=128 deferred=0 poses=17476 rejected=0 admissions=0 motionPauses=2 lastMotion=TELEPORT"
+      ],
+      "gaps": [
+        1020,
+        1021,
+        1260,
+        1261
+      ],
+      "modes": [
+        "serial (startup)",
+        "follow-ships admitted ships=34 tick=279",
+        "serial (Sable motion STEP)",
+        "follow-ships admitted ships=34 tick=1301",
+        "serial (Sable motion TELEPORT)",
+        "follow-ships admitted ships=34 tick=1541",
+        "serial (in-flight check)",
+        "serial (operator)",
+        "serial (shutdown)"
+      ],
+      "motion": {
+        "cpu": 23.004,
+        "max": 641.076,
+        "mspt": 26.883,
+        "n": 1350,
+        "over50": 50,
+        "p95": 48.991,
+        "p99": 53.201
+      },
+      "workers": [
+        0,
+        1516,
+        0,
+        1516,
+        1516,
+        1516
+      ]
+    },
+    "outcome": "passed",
+    "output": 447744,
+    "peaks": [
+      [
+        144,
+        641.08,
+        59.93
+      ],
+      [
+        156,
+        491.77,
+        40.93
+      ],
+      [
+        168,
+        175.37,
+        32.25
+      ],
+      [
+        0,
+        127.04,
+        99.99
+      ]
+    ],
+    "prefix": {
+      "cpu": 25.682,
+      "max": 641.076,
+      "mspt": 30.814,
+      "over100": 4,
+      "over50": 52,
+      "p95": 50.052,
+      "p99": 57.239,
+      "ticks": 1020
+    },
+    "probe": "b6c1eaf3bb2ccab75f6e6fbf5bedb79fed5e6d2b21fadd731c2b48e72777db6d",
+    "savedShips": {
+      "blockEntities": 2,
+      "finitePose": true,
+      "hull": 288,
+      "original": 2,
+      "shafts": 2,
+      "ships": 34,
+      "smallHull": 288,
+      "unique": true
+    },
+    "ships": 34,
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  },
+  "ahead66": {
+    "events": [
+      47.72,
+      25.63,
+      25.29,
+      27.9,
+      28.55,
+      21.58
+    ],
+    "evidence": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 9145,
+      "saved": "d49fc7ba3702e06d9866ae6e2d5f756ee1bd5ead191f25637d5c32e957c7082b",
+      "ship": "fe22838f8ef60220107723447300f0ea1be65f9cf1ca671481d6dc6cd06d7b02",
+      "table": true
+    },
+    "frames": "514ca14c71acadba55cb4283385f7f9b4e2d4ba393258937b47b129628354106",
+    "full": {
+      "cpu": 24.923,
+      "max": 949.604,
+      "mspt": 28.295,
+      "over100": 3,
+      "over50": 96,
+      "p95": 50.638,
+      "p99": 56.672,
+      "ticks": 1520
+    },
+    "inventory": 40,
+    "log": "b85fa33c860760b9c06366313c4e8c1ef3b36c8a287dce3a3d20f1aaac02a74a",
+    "mills": 4224,
+    "movement": {
+      "all": {
+        "cpu": 24.923,
+        "max": 949.604,
+        "mspt": 28.295,
+        "n": 1520,
+        "over50": 96,
+        "p95": 50.638,
+        "p99": 56.672
+      },
+      "fleet": [
+        "[fleet] step=1519 parallel=1515 paused=4 longest=2 moving=64 peak=64 samples=96672 transitions=544 fast=16 jumps=32 max=20.30 minTravel=360.2 changes=240 deferred=0 poses=33924 rejected=0 admissions=128 motionPauses=2 lastMotion=TELEPORT"
+      ],
+      "gaps": [
+        1020,
+        1021,
+        1260,
+        1261
+      ],
+      "modes": [
+        "serial (startup)",
+        "follow-ships admitted ships=66 tick=306",
+        "serial (Sable motion STEP)",
+        "follow-ships admitted ships=66 tick=1328",
+        "serial (Sable motion TELEPORT)",
+        "follow-ships admitted ships=66 tick=1568",
+        "serial (in-flight check)",
+        "serial (operator)",
+        "serial (shutdown)"
+      ],
+      "motion": {
+        "cpu": 24.853,
+        "max": 949.604,
+        "mspt": 28.584,
+        "n": 1350,
+        "over50": 95,
+        "p95": 51.138,
+        "p99": 57.002
+      },
+      "workers": [
+        0,
+        1516,
+        0,
+        1516,
+        1516,
+        1516
+      ]
+    },
+    "outcome": "passed",
+    "output": 449152,
+    "peaks": [
+      [
+        144,
+        949.6,
+        108.05
+      ],
+      [
+        156,
+        321.82,
+        51.15
+      ],
+      [
+        168,
+        199.24,
+        29.6
+      ],
+      [
+        0,
+        95.92,
+        90.04
+      ]
+    ],
+    "prefix": {
+      "cpu": 28.461,
+      "max": 949.604,
+      "mspt": 33.359,
+      "over100": 3,
+      "over50": 96,
+      "p95": 51.857,
+      "p99": 57.549,
+      "ticks": 1020
+    },
+    "probe": "e20fa1ff90496bb1c17ad0ed4d44eb5dcb8f586fd7d4725ec08d80bff8f09a7f",
+    "savedShips": {
+      "blockEntities": 2,
+      "finitePose": true,
+      "hull": 288,
+      "landed": 6,
+      "lanes": 64,
+      "original": 2,
+      "outsideRunway": 26,
+      "shafts": 2,
+      "ships": 66,
+      "smallHull": 576,
+      "unique": true
+    },
+    "ships": 66,
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  },
+  "control34": {
+    "events": [
+      44.86,
+      25.54,
+      26.66
+    ],
+    "frames": "7c3e63ea1731e78cc9e8e6fd3ffa04356999543cc4d7d363683e0019940ea9ac",
+    "full": {
+      "cpu": 26.596,
+      "max": 1407.435,
+      "mspt": 31.613,
+      "over100": 3,
+      "over50": 82,
+      "p95": 50.886,
+      "p99": 56.818,
+      "ticks": 1028
+    },
+    "log": "9f21d7a5aef09940cf5bdcb12172b74b67c3101a9d83226288c3fe4abed84232",
+    "outcome": "interlock",
+    "peaks": [
+      [
+        144,
+        1407.43,
+        93.95
+      ],
+      [
+        156,
+        188.63,
+        32.5
+      ],
+      [
+        0,
+        146.68,
+        122.49
+      ],
+      [
+        215,
+        62.34,
+        61.71
+      ]
+    ],
+    "prefix": {
+      "cpu": 26.576,
+      "max": 1407.435,
+      "mspt": 31.629,
+      "over100": 3,
+      "over50": 82,
+      "p95": 50.886,
+      "p99": 56.818,
+      "ticks": 1020
+    },
+    "probe": "b6c1eaf3bb2ccab75f6e6fbf5bedb79fed5e6d2b21fadd731c2b48e72777db6d",
+    "ships": 34,
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  },
+  "old34": {
+    "events": [],
+    "frames": "b3eecf515c2542bc98ba7e48cc7a4aeee83f0a9270e77f89d0ce816a818ae61a",
+    "full": {
+      "cpu": 23.208,
+      "max": 1024.834,
+      "mspt": 28.782,
+      "over100": 4,
+      "over50": 9,
+      "p95": 39.985,
+      "p99": 48.928,
+      "ticks": 1020
+    },
+    "log": "44117dbf4a570f1e733956fbe2a219ef6b49a5617c72832b9d2fb321cda9f1e7",
+    "outcome": "interlock",
+    "peaks": [
+      [
+        144,
+        1024.83,
+        195.42
+      ],
+      [
+        156,
+        355.33,
+        43.19
+      ],
+      [
+        168,
+        155.72,
+        58.82
+      ],
+      [
+        0,
+        111.72,
+        91.73
+      ]
+    ],
+    "prefix": {
+      "cpu": 23.208,
+      "max": 1024.834,
+      "mspt": 28.782,
+      "over100": 4,
+      "over50": 9,
+      "p95": 39.985,
+      "p99": 48.928,
+      "ticks": 1020
+    },
+    "probe": "808da7ed01701b7c7ffe5c32615178d5f2a8fd93d44af71a77db48f17b7c48ff",
+    "ships": 34,
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  },
+  "repeat34": {
+    "events": [
+      48.5,
+      27.41,
+      24.31,
+      29.58,
+      28.79,
+      20.57
+    ],
+    "evidence": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 9133,
+      "saved": "aeaf43023922c0fdccf39c6e266011afdbf28fef79dcb8bf282338ed4aa8b79b",
+      "ship": "1239bfc708e972d8728f4e0f03cca9aed189e36d26c9aa17d5dd223ba665a99b",
+      "table": true
+    },
+    "frames": "cb91085beca9324c04a1c0fa1ad562e49f67d51acde175d5176fcc7f9ebad1cc",
+    "full": {
+      "cpu": 23.66,
+      "max": 980.441,
+      "mspt": 27.01,
+      "over100": 4,
+      "over50": 53,
+      "p95": 48.814,
+      "p99": 54.478,
+      "ticks": 1520
+    },
+    "inventory": 40,
+    "log": "722586439bcde64ea276f521c937e0af1b84d6973e6cf2c9321f8e30e927a07a",
+    "mills": 4224,
+    "movement": {
+      "all": {
+        "cpu": 23.66,
+        "max": 980.441,
+        "mspt": 27.01,
+        "n": 1520,
+        "over50": 53,
+        "p95": 48.814,
+        "p99": 54.478
+      },
+      "fleet": [
+        "[fleet] step=1519 parallel=1515 paused=4 longest=2 moving=32 peak=32 samples=48336 transitions=288 fast=8 jumps=16 max=20.24 minTravel=360.2 changes=128 deferred=0 poses=17476 rejected=0 admissions=0 motionPauses=2 lastMotion=TELEPORT"
+      ],
+      "gaps": [
+        1020,
+        1021,
+        1260,
+        1261
+      ],
+      "modes": [
+        "serial (startup)",
+        "follow-ships admitted ships=34 tick=294",
+        "serial (Sable motion STEP)",
+        "follow-ships admitted ships=34 tick=1316",
+        "serial (Sable motion TELEPORT)",
+        "follow-ships admitted ships=34 tick=1556",
+        "serial (in-flight check)",
+        "serial (operator)",
+        "serial (shutdown)"
+      ],
+      "motion": {
+        "cpu": 23.486,
+        "max": 980.441,
+        "mspt": 27.198,
+        "n": 1350,
+        "over50": 51,
+        "p95": 49.132,
+        "p99": 54.478
+      },
+      "workers": [
+        0,
+        1516,
+        0,
+        1516,
+        1516,
+        1516
+      ]
+    },
+    "outcome": "passed",
+    "output": 447744,
+    "peaks": [
+      [
+        144,
+        980.44,
+        68.0
+      ],
+      [
+        156,
+        376.35,
+        46.23
+      ],
+      [
+        168,
+        156.82,
+        29.87
+      ],
+      [
+        0,
+        117.58,
+        97.7
+      ]
+    ],
+    "prefix": {
+      "cpu": 25.969,
+      "max": 980.441,
+      "mspt": 30.87,
+      "over100": 4,
+      "over50": 53,
+      "p95": 50.164,
+      "p99": 58.781,
+      "ticks": 1020
+    },
+    "probe": "b6c1eaf3bb2ccab75f6e6fbf5bedb79fed5e6d2b21fadd731c2b48e72777db6d",
+    "savedShips": {
+      "blockEntities": 2,
+      "finitePose": true,
+      "hull": 288,
+      "original": 2,
+      "shafts": 2,
+      "ships": 34,
+      "smallHull": 288,
+      "unique": true
+    },
+    "ships": 34,
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  }
+}

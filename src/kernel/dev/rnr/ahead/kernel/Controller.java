@@ -217,6 +217,12 @@ public final class Controller {
     static void shipInterlock(MinecraftServer server,String why){
         interlock(server,why,true);
     }
+    static void motionChange(MinecraftServer server,String why){
+        if(server!=owner || Thread.currentThread()!=server.getRunningThread())
+            throw new IllegalStateException("off-thread motion change");
+        admission.motion(server.getTickCount());
+        interlock(server,why,true,true);
+    }
     static void rosterChange(MinecraftServer server,String why){
         interlock(server,why,true,true);
     }
@@ -353,6 +359,7 @@ public final class Controller {
         }
         if(running){
             String issue=unsafe(server);
+            if(ISLANDS && "island ownership changed".equals(issue) && ShipIslands.fenceAtBoundary(server))return;
             if(issue!=null || !Config.parallelTicking || !Config.asyncRegionLoops || !RegionWorkers.isRunning())
                 interlock(server,issue!=null?issue:"worker state changed",ShipState.ACTIVE.equals(issue));
             return;
@@ -378,6 +385,11 @@ public final class Controller {
             return;
         }
         if(!ships && issue!=null){interlock(server,issue,ShipState.ACTIVE.equals(issue));return;}
+        if(ships && ISLANDS && admission.following() && ShipIslands.inTransit(server)){
+            admission.motion(server.getTickCount());
+            if(expeditions)ArenaBridge.release();
+            return;
+        }
         if(!RegionWorkers.isRunning())RegionWorkers.start();
         if(!RegionWorkers.isRunning()){interlock(server,"worker pool unavailable");return;}
         Kernel.switchTo(true,true,true);
@@ -453,7 +465,7 @@ public final class Controller {
                 String cause=refusal!=null?refusal:ConfigGate.changed()?CONFIG_RELOAD:reason;
                 String status=admission.waitingForArena()?"serial (waiting for expeditions)":admission.pending()?"pending":running?"parallel":"serial ("+cause+")";
                 String detail=BackpackLoads.status()+" "+admission.delayStatus()+" spawn: "+SpawnWarmup.status()+" owner-spawn: "+SpawnPlan.status()+" kinetics: "+KineticHandoff.status()
-                    +(ISLANDS?" ships="+ShipIslands.activeShips()+" follow="+admission.following():"");
+                    +(ISLANDS?" ships="+ShipIslands.activeShips()+" follow="+admission.following()+" "+ShipIslands.motionStatus():"");
                 String queues=ISLANDS && IslandQueues.ENABLED?" "+IslandQueues.status():"";
                 String swaps=TickerSwap.ENABLED?" swaps: "+TickerSwap.status():"";
                 String radar=RadarOwner.ENABLED?" radar: "+RadarOwner.status():"";

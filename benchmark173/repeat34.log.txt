@@ -1,0 +1,44 @@
+[transit] prepared 2 ships
+[fleet] assembled=32 total=34
+[fleet] step=0 parallel=0 paused=0 longest=0 moving=0 peak=0 samples=0 transitions=0 fast=0 jumps=0 max=0.00 minTravel=0.0 changes=0 deferred=0 poses=0 rejected=0 admissions=0 motionPauses=0 lastMotion=none
+[chair] PASS main=8 worker=0 ordinary=parallel
+[ownership] step=120 together=0 best=0 before=120 after=0 merges=0 splits=0
+[fleet] step=300 parallel=300 paused=0 longest=0 moving=32 peak=32 samples=9536 transitions=32 fast=0 jumps=0 max=0.24 minTravel=70.9 changes=132 deferred=0 poses=20400 rejected=0 admissions=0 motionPauses=0 lastMotion=none
+[transit] crossed=2 moves=2
+[ownership] step=520 together=221 best=221 before=299 after=0 merges=2 splits=0
+[fleet] step=600 parallel=600 paused=0 longest=0 moving=32 peak=32 samples=19104 transitions=96 fast=0 jumps=0 max=0.24 minTravel=142.4 changes=296 deferred=0 poses=40800 rejected=0 admissions=0 motionPauses=0 lastMotion=none
+[transit] crossed=4 moves=4
+[fleet] step=900 parallel=900 paused=0 longest=0 moving=32 peak=32 samples=28640 transitions=128 fast=0 jumps=0 max=0.24 minTravel=213.3 changes=428 deferred=0 poses=61200 rejected=0 admissions=0 motionPauses=0 lastMotion=none
+[transit] crossed=6 moves=6
+[fleet] step=1019 parallel=1019 paused=0 longest=0 moving=32 peak=32 samples=32416 transitions=160 fast=0 jumps=0 max=0.24 minTravel=241.3 changes=492 deferred=0 poses=69292 rejected=0 admissions=0 motionPauses=0 lastMotion=none
+[15:12:37] [Server thread/INFO] [de.rn.ah.ke.Controller/]: [RNR regions] finishing inline (Sable motion STEP)
+[15:12:37] [Server thread/INFO] [de.rn.ah.ke.Controller/]: [RNR regions] serial (Sable motion STEP)
+[fleet] pause step=1020
+[fleet] pause step=1021
+[fleet] step=1022 parallel=1020 paused=2 longest=2 moving=32 peak=32 samples=32512 transitions=160 fast=8 jumps=0 max=4.70 minTravel=242.0 changes=492 deferred=0 poses=69397 rejected=0 admissions=0 motionPauses=1 lastMotion=STEP
+[ownership] step=1120 together=486 best=486 before=299 after=335 merges=2 splits=3
+[fleet] step=1200 parallel=1198 paused=2 longest=2 moving=32 peak=32 samples=38208 transitions=192 fast=8 jumps=0 max=4.70 minTravel=284.8 changes=100 deferred=0 poses=12104 rejected=0 admissions=0 motionPauses=1 lastMotion=STEP
+[transit] crossed=8 moves=8
+[fleet] step=1259 parallel=1257 paused=2 longest=2 moving=32 peak=32 samples=40064 transitions=192 fast=8 jumps=0 max=4.70 minTravel=298.4 changes=132 deferred=0 poses=16116 rejected=0 admissions=0 motionPauses=1 lastMotion=STEP
+[15:12:49] [Server thread/INFO] [de.rn.ah.ke.Controller/]: [RNR regions] serial (Sable motion TELEPORT)
+[fleet] pause step=1260
+[fleet] pause step=1261
+[fleet] step=1262 parallel=1258 paused=4 longest=2 moving=32 peak=32 samples=40160 transitions=208 fast=8 jumps=16 max=20.24 minTravel=299.1 changes=132 deferred=0 poses=16185 rejected=0 admissions=0 motionPauses=2 lastMotion=TELEPORT
+[fleet] step=1500 parallel=1496 paused=4 longest=2 moving=32 peak=32 samples=47728 transitions=256 fast=8 jumps=16 max=20.24 minTravel=355.7 changes=112 deferred=0 poses=16184 rejected=0 admissions=0 motionPauses=2 lastMotion=TELEPORT
+[fleet] step=1519 parallel=1515 paused=4 longest=2 moving=32 peak=32 samples=48336 transitions=288 fast=8 jumps=16 max=20.24 minTravel=360.2 changes=128 deferred=0 poses=17476 rejected=0 admissions=0 motionPauses=2 lastMotion=TELEPORT
+[ownership] step=1519 together=486 best=486 before=299 after=734 merges=2 splits=3
+[transit] chunks=2966 revisions=103 deferred=0 replayed=0 early=0 overflow=0 changes=128 deferred=0 poses=17476 rejected=0 admissions=0 motionPauses=2 lastMotion=TELEPORT
+[transit] complete ships=2 crossings=8 moves=8
+[fleet-owner] window=0 site=0 age=1520 workers=0 pauses=4
+[fleet-owner] window=0 site=1 age=1520 workers=1516 pauses=4
+[fleet-owner] window=0 site=2 age=1520 workers=0 pauses=4
+[fleet-owner] window=0 site=3 age=1520 workers=1516 pauses=4
+[fleet-owner] window=0 site=4 age=1520 workers=1516 pauses=4
+[fleet-owner] window=0 site=5 age=1520 workers=1516 pauses=4
+[fleet-owner] window=1 site=0 age=32 workers=0 pauses=4
+[fleet-owner] window=1 site=1 age=32 workers=0 pauses=4
+[fleet-owner] window=1 site=2 age=32 workers=0 pauses=4
+[fleet-owner] window=1 site=3 age=32 workers=0 pauses=4
+[fleet-owner] window=1 site=4 age=32 workers=0 pauses=4
+[fleet-owner] window=1 site=5 age=32 workers=0 pauses=4
+[kernel] PASS time=9133

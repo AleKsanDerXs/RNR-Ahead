@@ -98,7 +98,7 @@ abstract class ShipClaimGuard {
 @Mixin(value=SubLevelPhysicsSystem.class,remap=false)
 abstract class ShipMotionGuard {
     @Inject(method="updatePose",at=@At("RETURN"),require=1)
-    private void ahead$checkPose(ServerSubLevel ship,CallbackInfo ci){ShipIslands.pose(ship,false);}
+    private void ahead$checkPose(ServerSubLevel ship,CallbackInfo ci){ShipIslands.pose(ship);}
 }
 
 // Keep the existing HEAD fences. Only a successful outer call may leave a restart ticket.

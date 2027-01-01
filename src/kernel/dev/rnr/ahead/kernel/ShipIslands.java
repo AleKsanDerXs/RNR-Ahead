@@ -134,8 +134,8 @@ public final class ShipIslands {
     }
 
     static boolean armed(){return epoch!=null;}
-    static void reset(){epoch=null;fault=false;if(IslandTail.ENABLED)IslandTail.clear();}
-    static void disarm(){epoch=null;if(IslandQueues.ENABLED)IslandQueues.standby();}
+    static void reset(){epoch=null;fault=false;pauses=0;lastMotion=boundaryMotion=null;if(IslandTail.ENABLED)IslandTail.clear();}
+    static void disarm(){epoch=null;boundaryMotion=null;if(IslandQueues.ENABLED)IslandQueues.standby();}
     static boolean faulted(){return fault;}
     public static int activeShips(){var e=epoch;return e==null?0:e.ships.size();}
     public static String status(){
@@ -143,7 +143,7 @@ public final class ShipIslands {
     }
 
     public static String movementStatus(){
-        return "changes="+changes+" deferred="+deferrals+" poses="+poses+" rejected="+rejections+" admissions="+admissions;
+        return "changes="+changes+" deferred="+deferrals+" poses="+poses+" rejected="+rejections+" admissions="+admissions+" "+motionStatus();
     }
 
     // A legal pose can move by at most three blocks from this tick's boundary position.
@@ -159,16 +159,79 @@ public final class ShipIslands {
         return s!=null && s.route.live().radius()==bounds.radius() && bounds.close(s.x,s.y,s.z);
     }
 
-    private static boolean valid(Session s){
+    private enum Motion {
+        TELEPORT, STEP, TICK_DRIFT, ROUTE, HULL_GROWTH, INVALID_TARGET, ROTATION, POSITION, HULL;
+
+        boolean retryable(){
+            return switch(this){
+                case TELEPORT,STEP,TICK_DRIFT,ROUTE,HULL_GROWTH -> true;
+                default -> false;
+            };
+        }
+    }
+
+    private static Motion boundaryMotion;
+    private static long pauses;
+    private static Motion lastMotion;
+
+    private static boolean valid(Session s){return motion(s)==null;}
+
+    // Each lease covers both poses and the entire step from the last tick boundary.
+    // Never widen a published envelope while a worker might still use it.
+    private static Motion motion(Session s){
         var now=s.ship.logicalPose().position();
         var last=s.ship.lastPose().position();
+        if(!(Math.abs(s.ship.logicalPose().orientation().lengthSquared()-1)<0.001
+                && Math.abs(s.ship.lastPose().orientation().lengthSquared()-1)<0.001))return Motion.ROTATION;
+        if(!Double.isFinite(now.x()+now.y()+now.z()+last.x()+last.y()+last.z()))return Motion.POSITION;
         var box=s.ship.boundingBox();
-        return Math.abs(s.ship.logicalPose().orientation().lengthSquared()-1)<0.001
-            && Math.abs(s.ship.lastPose().orientation().lengthSquared()-1)<0.001
-            && IslandMotion.step(now.x()-last.x(),now.y()-last.y(),now.z()-last.z())
-            && IslandMotion.step(now.x()-s.x,now.y()-s.y,now.z()-s.z)
-            && s.route.contains(now.x(),now.z(),last.x(),last.z())
-            && IslandMotion.hull(s.route.live().radius(),now.x(),now.y(),now.z(),box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ());
+        if(!IslandMotion.hull(s.route.live().radius(),now.x(),now.y(),now.z(),box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ())){
+            if(!IslandMotion.hull(384,now.x(),now.y(),now.z(),box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ()))return Motion.HULL;
+            return Motion.HULL_GROWTH;
+        }
+        if(!IslandMotion.step(now.x()-last.x(),now.y()-last.y(),now.z()-last.z()))return Motion.STEP;
+        if(!IslandMotion.step(now.x()-s.x,now.y()-s.y,now.z()-s.z))return Motion.TICK_DRIFT;
+        if(!s.route.contains(now.x(),now.z(),last.x(),last.z()))return Motion.ROUTE;
+        return null;
+    }
+
+    // Discovery runs only after the drain. Keep FOLLOW pending while a complete
+    // new route still cannot cover both physical poses of a fast body.
+    static boolean inTransit(MinecraftServer server){
+        for(var level:server.getAllLevels()){
+            var container=SubLevelContainer.getContainer(level);
+            if(container==null || container.getLoadedCount()!=container.getAllSubLevels().size())return false;
+            for(var body:container.getAllSubLevels()){
+                if(!(body instanceof ServerSubLevel ship) || ship.isRemoved())return false;
+                var now=ship.logicalPose().position();
+                var last=ship.lastPose().position();
+                if(!IslandMotion.step(now.x()-last.x(),now.y()-last.y(),now.z()-last.z())
+                        && Double.isFinite(now.x()+now.y()+now.z()+last.x()+last.y()+last.z()))return true;
+            }
+        }
+        return false;
+    }
+
+    static String motionStatus(){
+        return "motionPauses="+pauses+" lastMotion="+(lastMotion==null?"none":lastMotion.name());
+    }
+
+    private static void fence(MinecraftServer server,Motion cause){
+        lastMotion=cause;
+        String why="Sable motion "+cause.name();
+        if(cause.retryable() && !fault){
+            pauses++;
+            Controller.motionChange(server,why);
+        }else{
+            reject();
+            Controller.shipInterlock(server,why);
+        }
+    }
+
+    static boolean fenceAtBoundary(MinecraftServer server){
+        if(boundaryMotion==null)return false;
+        fence(server,boundaryMotion);
+        return true;
     }
 
     private static boolean reject(){
@@ -177,7 +240,16 @@ public final class ShipIslands {
         return false;
     }
 
-    public static void pose(ServerSubLevel ship,boolean teleport){
+    public static void pose(ServerSubLevel ship){
+        observe(ship,null);
+    }
+
+    public static void teleport(ServerSubLevel ship,org.joml.Vector3dc pos,org.joml.Quaterniondc rot){
+        observe(ship,pos!=null && rot!=null && Double.isFinite(pos.x()+pos.y()+pos.z())
+            && Math.abs(rot.lengthSquared()-1)<0.001 ? Motion.TELEPORT : Motion.INVALID_TARGET);
+    }
+
+    private static void observe(ServerSubLevel ship,Motion target){
         var e=epoch;
         var s=e==null?null:e.ships.get(ship);
         if(s==null)return;
@@ -186,15 +258,20 @@ public final class ShipIslands {
             throw new IllegalStateException("moving Sable body outside server physics");
         }
         poses++;
-        if(teleport || !valid(s)){
-            reject();
-            Controller.shipInterlock(s.level.getServer(),"Sable motion envelope");
-        }
+        var cause=motion(s);
+        if(target==Motion.INVALID_TARGET || cause==null)cause=target;
+        if(cause!=null)fence(s.level.getServer(),cause);
     }
 
     private static boolean advance(Session s){
         var index=RegionTracker.index(s.level);
-        if(index==null || index.regionizer().sectionShift()!=2 || !valid(s))return reject();
+        if(index==null || index.regionizer().sectionShift()!=2)return reject();
+        var cause=motion(s);
+        if(cause!=null){
+            if(epoch==null)return reject();
+            boundaryMotion=cause;
+            return false;
+        }
         var now=s.ship.logicalPose().position();
         var last=s.ship.lastPose().position();
         var next=s.route.advance(now.x(),now.z(),last.x(),last.z(),(sx,sz)->{
