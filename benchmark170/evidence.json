@@ -1,0 +1,253 @@
+{
+  "ahead": {
+    "actions": 24,
+    "admissionTest": true,
+    "clock": 9104,
+    "empty": 0,
+    "frames": "9a7b1ecd5d560baa108a1899e6d86da048e79a6f8b67d4aa79e6a295f2c4622f",
+    "gapMs": 962.71,
+    "geometry": false,
+    "history": {
+      "expeditions_lifecycle.dat": "d1d52f8f1485290c76049c2f8e909b6a7013f9a21d1d213704d9fe6b5656ded7",
+      "expeditions_participants.dat": "a383fee38036bba1a55dfc81593c1fb01e907e6df7711d6aba5899f819409bc0"
+    },
+    "inventories": 40,
+    "loader": "d7ef969352c4dc7382e250c751592b26b57650ae82a9be25df6ae8e0dc0a0346",
+    "log": "722e0dea0112b4dbd51d284a78bc36f6a78bf4982452f046db6ba56a9dafac50",
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "maxTicks": 2,
+    "mills": 4224,
+    "mods": 292,
+    "offloaded": [
+      0,
+      1520,
+      0,
+      1520,
+      1520,
+      1520,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "output": 443520,
+    "output100": 168960,
+    "proof": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 9104,
+      "saved": "67e714a1707e91884f324fa819a91aae2e8116088d7f382ca037bd5f3e904920",
+      "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+      "table": true
+    },
+    "reload": false,
+    "saved": 9104,
+    "serialLast": 734.804059,
+    "serialMax": 734.804059,
+    "ships": 2,
+    "source": 7288,
+    "spawnDirect": 596359,
+    "spawnWorker": 1746353,
+    "table": true,
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  },
+  "geometryControl": {
+    "actions": 0,
+    "admissionTest": false,
+    "clock": 10868,
+    "empty": 4224,
+    "frames": "bcac492305565fe982d054a0cd7bb5c0a69817045a6f31132d57d6bade43a9d2",
+    "gapMs": 96.544,
+    "geometry": true,
+    "history": {
+      "expeditions_lifecycle.dat": "d1d52f8f1485290c76049c2f8e909b6a7013f9a21d1d213704d9fe6b5656ded7",
+      "expeditions_participants.dat": "a383fee38036bba1a55dfc81593c1fb01e907e6df7711d6aba5899f819409bc0"
+    },
+    "inventories": 40,
+    "jar": "b160e194d98023f6bd27a7d12753f102450934cb1123968489f6b617f4024fbc",
+    "loader": "b1f6a3018ab3cb0ab5cfb5c1d1c9b3ae21faa012e6bafe87e3129a2cc14d4c6b",
+    "log": "0e6b2220fb49d2841f6818bf56e19471a79394a70416dc94685b0ac7b047ef36",
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "maxTicks": null,
+    "mills": 4224,
+    "mods": 294,
+    "offloaded": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "output": 540672,
+    "output100": 460416,
+    "proof": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 10868,
+      "saved": "df9147aefe7e930014d16eb35aecf43f743535ffa9fff41f0ebca5902b755392",
+      "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+      "table": true
+    },
+    "reload": false,
+    "saved": 10868,
+    "ships": 2,
+    "source": 9104,
+    "table": true,
+    "verifier": "92973efb6b1caee35d022af07a842bac6fcfd32a5e10905f0f7e8873680d44df",
+    "world": "f787fcfa1eaefb5ac934af50fb49a5b09434f811da3260402bdec7fc0c73980b"
+  },
+  "resume": {
+    "actions": 24,
+    "admissionTest": false,
+    "clock": 10937,
+    "empty": 4224,
+    "frames": "2b49f4458f243589aa8983e84ce3fe01564118bbe2206c6ea2ae3a5a3e3f80cc",
+    "gapMs": 100.452,
+    "geometry": false,
+    "history": {
+      "expeditions_lifecycle.dat": "d1d52f8f1485290c76049c2f8e909b6a7013f9a21d1d213704d9fe6b5656ded7",
+      "expeditions_participants.dat": "a383fee38036bba1a55dfc81593c1fb01e907e6df7711d6aba5899f819409bc0"
+    },
+    "inventories": 40,
+    "loader": "51edc16845d2814b4dafd9863009d9b8581bc3c18a54f1e17d7e2bab5c4f15d5",
+    "log": "86e1a0c20cf806a730c87635028fa3419834b7e4165b029fdc55c84266059eef",
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "maxTicks": 2,
+    "mills": 4224,
+    "mods": 292,
+    "offloaded": [
+      0,
+      1520,
+      0,
+      1520,
+      1520,
+      1520,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "output": 540672,
+    "output100": 460416,
+    "proof": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 10937,
+      "saved": "76a24e9ed43f90dbec3351f2fc631366899a57007fb99ffe54714e70d561e813",
+      "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+      "table": true
+    },
+    "reload": true,
+    "saved": 10937,
+    "serialLast": 697.854513,
+    "serialMax": 697.854513,
+    "ships": 2,
+    "source": 9104,
+    "spawnDirect": 596260,
+    "spawnWorker": 1840226,
+    "table": true,
+    "world": "f787fcfa1eaefb5ac934af50fb49a5b09434f811da3260402bdec7fc0c73980b"
+  },
+  "rollback": {
+    "actions": 0,
+    "admissionTest": false,
+    "clock": 10877,
+    "empty": 4224,
+    "frames": "4a0670872f95506f3ba1de7ba1ab720dc2f69f910c799d4bef2ec4dfe46c57dc",
+    "gapMs": 122.096,
+    "geometry": false,
+    "history": {
+      "expeditions_lifecycle.dat": "d1d52f8f1485290c76049c2f8e909b6a7013f9a21d1d213704d9fe6b5656ded7",
+      "expeditions_participants.dat": "a383fee38036bba1a55dfc81593c1fb01e907e6df7711d6aba5899f819409bc0"
+    },
+    "inventories": 40,
+    "loader": "b1f6a3018ab3cb0ab5cfb5c1d1c9b3ae21faa012e6bafe87e3129a2cc14d4c6b",
+    "log": "15535be687d0730819723421ba6b084b60e045bdc44a44f86a2f8cb7fdd78a77",
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "maxTicks": null,
+    "mills": 4224,
+    "mods": 294,
+    "offloaded": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "output": 540672,
+    "output100": 460416,
+    "proof": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 10877,
+      "saved": "8a5d705172aa89ac0a6a4143b89349e0d002cc71fe66b5ecc356cd2ba5b5e07b",
+      "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+      "table": true
+    },
+    "reload": false,
+    "saved": 10877,
+    "ships": 2,
+    "source": 9104,
+    "table": true,
+    "world": "f787fcfa1eaefb5ac934af50fb49a5b09434f811da3260402bdec7fc0c73980b"
+  },
+  "skein": {
+    "actions": 0,
+    "clock": 9050,
+    "empty": 0,
+    "frames": "f0b2eccb64d397ec5da6fbcaee78476aaef836608629af7c58fc4839fb4bba4e",
+    "gapMs": 1824.375,
+    "geometry": false,
+    "inventories": 40,
+    "loader": "abb084b6f17b99d964f3d4c8b453ebdc4e56da35cc4817775c8fc91c14b6506b",
+    "log": "997f46c59816be776622ac53b27cda341f4c4d7ecd4fb9048d3e2d8cabaf21fe",
+    "lost": [
+      0,
+      0,
+      0
+    ],
+    "maxTicks": null,
+    "mills": 4224,
+    "mods": 294,
+    "offloaded": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "output": 437888,
+    "output100": 168960,
+    "proof": {
+      "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+      "clock": 9050,
+      "saved": "34852b50b525dcb20cad47e296fe59a4c8c81fa184e521b1ada417080210d702",
+      "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+      "table": true
+    },
+    "saved": 9050,
+    "ships": 2,
+    "source": 7288,
+    "table": true,
+    "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+  }
+}

@@ -1,0 +1,60 @@
+package bench105;
+
+import dev.rnr.ahead.kernel.ArenaBridge;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import ru.alex.expeditions.AdventureLife;
+import ru.alex.expeditions.ParticipantRegistry;
+import ru.alex.expeditions.ScenarioDefinition;
+import java.util.Map;
+import java.util.UUID;
+
+public final class History {
+    private static boolean checked;
+    static void verify(MinecraftServer server,boolean wanted,String step){
+        if(ArenaBridge.pinned())throw new AssertionError("already pinned "+step);
+        try{
+            if(ArenaBridge.pin(server)!=wanted)throw new AssertionError("pin mismatch "+step);
+        }finally{ArenaBridge.release();}
+    }
+    public static void seed(ServerLevel level){
+        if(checked)return;
+        var server=level.getServer();
+        if(!Boolean.getBoolean("kernel.candidate") || !Boolean.getBoolean("kernel.reopen")
+           || server.getRunningThread()!=Thread.currentThread())throw new AssertionError("fixture outside lab");
+        var runs=ParticipantRegistry.get(server);
+        var life=AdventureLife.get(server);
+        boolean reload=!runs.runs().isEmpty();
+        if(!reload){
+            verify(server,true,"empty");
+            var definition=ScenarioDefinition.parse(new String(java.util.Base64.getDecoder().decode("EXAMPLE"),java.nio.charset.StandardCharsets.UTF_8));
+            for(int i=0;i<9;i++){
+                String id="rnr_hist_"+i;
+                runs.create(id,1,2);
+                verify(server,false,"lobby");
+                if(i<7)life.begin(server,id,definition);
+                var player=new UUID(63472914L,111111L+i);
+                runs.add(id,Map.of(player,"LabHist"+i));
+                runs.start(id,u->true);
+                verify(server,false,"running");
+                runs.close(id,i>=6);
+                if(i<7){
+                    verify(server,false,"active lifecycle");
+                    life.close(server,id);
+                }
+                verify(server,true,"closed "+i);
+                if(runs.currentRun(player)!=null)throw new AssertionError("stale membership");
+            }
+        }
+        if(runs.runs().size()!=9)throw new AssertionError("foreign history");
+        for(int i=0;i<9;i++){
+            String id="rnr_hist_"+i;
+            var expected=i<6?ParticipantRegistry.Status.FINISHED:ParticipantRegistry.Status.ABORTED;
+            if(runs.run(id).status()!=expected || life.started(id)!=(i<7)
+               || (i<7 && !life.canArchive(id)))throw new AssertionError("invalid history "+i);
+        }
+        verify(server,true,"all terminal");
+        checked=true;
+        System.out.println("[history] PASS reload="+reload+" closed=9 inactive=7");
+    }
+}

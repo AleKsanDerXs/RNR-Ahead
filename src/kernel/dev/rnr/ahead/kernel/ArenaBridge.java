@@ -17,7 +17,7 @@ public final class ArenaBridge {
     public interface View { Set<?> ahead$holding(); Map<?,?> ahead$areas(); }
     public interface Life {
         Map<UUID,?> ahead$guards();
-        boolean ahead$idle();
+        boolean ahead$idle(ParticipantRegistry registry);
     }
     private record Pinned(MinecraftServer server, ArenaReset reset, Set<UUID> guarded, boolean idle){}
     private static volatile Pinned published;
@@ -30,19 +30,28 @@ public final class ArenaBridge {
         if(!pin(server,false))throw new IllegalStateException("arena or guards changed");
     }
     // A delayed admission must not publish a guard snapshot before the last drain.
+    // Runs survive close and server restarts. Only known terminal states are safe.
+    private static boolean runsIdle(MinecraftServer server,boolean allowHistory){
+        for(var run:ParticipantRegistry.get(server).runs()){
+            if(!allowHistory || (run.status()!=ParticipantRegistry.Status.FINISHED
+                    && run.status()!=ParticipantRegistry.Status.ABORTED))return false;
+        }
+        return true;
+    }
+
     static boolean canResume(MinecraftServer server){
         if(server.getRunningThread()!=Thread.currentThread() || published!=null)return false;
-        if(!ParticipantRegistry.get(server).runs().isEmpty())return false;
+        if(!runsIdle(server,true))return false;
         ArenaReset reset=ArenaReset.get(server);
         return empty(reset) && idle(server,reset,(Life)(Object)AdventureLife.get(server));
     }
     private static boolean idle(MinecraftServer server,ArenaReset reset,Life life){
-        return life.ahead$idle() && IdleChecks.idle(server,reset);
+        return life.ahead$idle(ParticipantRegistry.get(server)) && IdleChecks.idle(server,reset);
     }
     public static boolean pin(MinecraftServer server){return pin(server,true);}
     private static boolean pin(MinecraftServer server,boolean idle){
         if(!server.isSameThread())throw new IllegalStateException("arena snapshot off thread");
-        if(!ParticipantRegistry.get(server).runs().isEmpty())return false;
+        if(!runsIdle(server,idle))return false;
         ArenaReset reset=ArenaReset.get(server);
         Pinned old=published;
         if(!empty(reset))return false;

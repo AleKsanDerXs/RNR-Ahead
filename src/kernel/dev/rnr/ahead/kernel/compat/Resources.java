@@ -15,6 +15,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ru.alex.expeditions.AdventureLife;
+import ru.alex.expeditions.ParticipantRegistry;
 import ru.alex.expeditions.IntroProtection;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
@@ -57,7 +58,7 @@ abstract class Resources {
     }
 
     // ScenarioEngine.interact returns immediately without a current run. Main thread checks that
-    // there are no runs before every epoch. Do not query ParticipantRegistry from a worker.
+    // there are no open runs before every epoch. Do not query ParticipantRegistry from a worker.
     @Inject(method="objective",at=@At("HEAD"),cancellable=true)
     private static void ahead$objective(PlayerInteractEvent.RightClickBlock event, CallbackInfo ci){
         if(event.getEntity() instanceof ServerPlayer player && ArenaBridge.pinned() && !player.server.isSameThread()){
@@ -84,7 +85,16 @@ abstract class LifeView implements ArenaBridge.Life {
     @Shadow @Final private Map<?,?> tickets;
     @Shadow @Final private Map<?,?> sessions;
     @Shadow @Final private Map<?,?> consent;
-    public boolean ahead$idle(){return guards.isEmpty() && tickets.isEmpty() && sessions.isEmpty() && consent.isEmpty();}
+    @Shadow public abstract boolean canArchive(String id);
+    public boolean ahead$idle(ParticipantRegistry registry){
+        if(!guards.isEmpty() || !tickets.isEmpty() || !consent.isEmpty())return false;
+        try{
+            for(Object key:sessions.keySet()){
+                if(!(key instanceof String id) || !canArchive(id) || registry.run(id).open())return false;
+            }
+            return true;
+        }catch(RuntimeException orphan){return false;}
+    }
     public Map<UUID,?> ahead$guards(){return guards;}
 }
 

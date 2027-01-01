@@ -31,10 +31,16 @@ abstract class GuardFence {
         "accept","revoke","checkpoint","leave"},at=@At("HEAD"),require=12)
     private void ahead$change(CallbackInfo ci){Controller.expeditionChange();}
 
-    @Inject(method={"unguard","death","reconcile","logout","retryReturn","confirmBody","tick"},
-        at=@At("HEAD"),require=7)
+    @Inject(method={"unguard","death","reconcile","logout","retryReturn","tick"},
+        at=@At("HEAD"),require=6)
     private void ahead$existing(CallbackInfo ci){
-        if(!guards.isEmpty() || !tickets.isEmpty() || !sessions.isEmpty())Controller.expeditionChange();
+        // These callbacks need a guard or a ticket. tick runs even with only closed history.
+        if(!guards.isEmpty() || !tickets.isEmpty())Controller.expeditionChange();
+    }
+
+    @Inject(method="confirmBody",at=@At("HEAD"),require=1)
+    private void ahead$body(CallbackInfo ci){
+        if(!sessions.isEmpty())Controller.expeditionChange();
     }
 }
 
