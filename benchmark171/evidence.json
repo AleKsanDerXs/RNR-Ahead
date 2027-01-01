@@ -1,0 +1,62 @@
+{
+  "config": "755ee730deab11dacc41a5a5a69a03a24f9efaeadc4c34bcb0ebd37bc615d42a",
+  "frames": "d1da48cce2cbf0af26100218b5822fcb35085b888bab21eb54e3c6e338e34efe",
+  "log": "0d3574740fce52e2001e6295c5425e3f3fc9387f2fb7d83caa6862339d0b2f46",
+  "runs": {
+    "expeditions_lifecycle.dat": "d1d52f8f1485290c76049c2f8e909b6a7013f9a21d1d213704d9fe6b5656ded7",
+    "expeditions_participants.dat": "a383fee38036bba1a55dfc81593c1fb01e907e6df7711d6aba5899f819409bc0"
+  },
+  "saved": {
+    "bots": "1ca819ad75106d5934cf57c83abc6661bb66643a49de4d2c4a622610516e08b9",
+    "clock": 9114,
+    "saved": "1464cdf5572a6b0462b0864ca879fc999c8ed017302c0d051fe7baa1807911f1",
+    "ship": "e0e33188822ae27857c834d1abe3d2c09e3ab2cfedc61783ca83509387513f39",
+    "table": true
+  },
+  "testJar": "4ff54c9df27974bda9a57d3a9564a659d7c095dd7d326043f5224a6f613e4090",
+  "timings": {
+    "full": {
+      "cpu": 20.6939,
+      "max": 818.9396,
+      "mspt": 24.9341,
+      "over50": 46,
+      "p99": 54.1479
+    },
+    "joined": {
+      "cpu": 19.047,
+      "max": 44.3807,
+      "mspt": 27.7696,
+      "over50": 0,
+      "p99": 42.6536
+    },
+    "separated": {
+      "cpu": 15.888,
+      "max": 26.6055,
+      "mspt": 16.249,
+      "over50": 0,
+      "p99": 22.4859
+    },
+    "untilExit": {
+      "cpu": 20.6887,
+      "max": 818.9396,
+      "mspt": 24.9315,
+      "over50": 46,
+      "p99": 54.1479
+    }
+  },
+  "workers": [
+    0,
+    1520,
+    0,
+    1520,
+    1520,
+    1520,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "world": "b352e43e1dea81defcee35d9b114400ce07cd0cf2548295da0086be870b93daf"
+}

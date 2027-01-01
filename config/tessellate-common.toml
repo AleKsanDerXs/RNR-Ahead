@@ -10,6 +10,7 @@ threadLocalRandom=true
 shardEntityStorage=true
 
 [compatibility]
+mainThreadEntities=["creaturefeature:toadstool", "vinery:chair"]
 reportEndpoint=""
 reportApiKey=""
 rulesEndpoint=""

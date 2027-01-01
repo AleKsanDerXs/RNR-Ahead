@@ -20,15 +20,16 @@ def check_config(path,workers=5):
         "regions":dict(enabled=True, parallelTicking=False, asyncRegionLoops=False, adaptiveThrottling=False,
                        parallelNaturalSpawning=False, scopedBlockEntityTicking=True, threadLocalRandom=True,
                        shardEntityStorage=True, workerThreads=workers),
-        "compatibility":dict(reportEndpoint="", rulesEndpoint=""),
+        # Vinery reads the seat block even if its chunk is absent from a worker snapshot.
+        "compatibility":dict(reportEndpoint="", rulesEndpoint="",
+                             mainThreadEntities=["creaturefeature:toadstool", "vinery:chair"]),
     }
     # NeoForge materializes defaults on first exit. Accept omitted fields only for
     # these defaults of the pinned 1.2.13 jar.
     defaults={
         "regions":dict(scopedEntityTicking=True, scopedScheduledTicks=True, scopedBlockEvents=True,
                        directWorkerChunkReads=True, sectionShift=2, mergeRadius=2),
-        "compatibility":dict(serializeEntityTicks=False, mainThreadEntities=["creaturefeature:toadstool"],
-                             forceSerialMods=[]),
+        "compatibility":dict(serializeEntityTicks=False, forceSerialMods=[]),
     }
     for section, fields in required.items():
         values=config.get(section)
